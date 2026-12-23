@@ -9,16 +9,17 @@ function FacebookIcon() {
     <svg
       width="20"
       height="20"
-      viewBox="0 0 24 24"
+      viewBox="0 0 256 256"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth="16"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M13.5 8.8h1.5V6.5h-1.8c-1.7 0-2.6 1-2.6 2.6v1.2H9v2.3h1.6V17.5h2.4v-4.9h1.8l.3-2.3H13V9.3c0-.3.1-.5.5-.5Z" />
+      <circle cx="128" cy="128" r="96" />
+      <path d="M168 88h-16a24 24 0 0 0-24 24v112" />
+      <line x1="96" y1="144" x2="160" y2="144" />
     </svg>
   );
 }

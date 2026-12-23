@@ -3,24 +3,27 @@
 import { useState, useEffect } from "react";
 import {
   Home,
-  Rocket,
-  Layers,
+  Lightbulb,
+  Copy,
   ShoppingBag,
-  MessageSquareQuote,
-  Cpu,
+  Heart,
+  Layers,
   Sun,
   Moon,
-  ArrowUpRight,
+  MousePointer2,
 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
+const ICON_CLASS = "h-[20px] w-[20px]";
+const ICON_STROKE = 1.65;
+
 const NAV_ITEMS = [
-  { id: "home", label: "Home", icon: Home },
-  { id: "ventures", label: "Ventures", icon: Rocket },
-  { id: "services", label: "Services", icon: Layers },
-  { id: "products", label: "Products", icon: ShoppingBag },
-  { id: "testimonials", label: "Clients", icon: MessageSquareQuote },
-  { id: "stack", label: "Stack", icon: Cpu },
+  { id: "home", label: "Home", Icon: Home },
+  { id: "ventures", label: "Ventures", Icon: Lightbulb },
+  { id: "services", label: "Services", Icon: Copy },
+  { id: "products", label: "Products", Icon: ShoppingBag },
+  { id: "testimonials", label: "Clients", Icon: Heart },
+  { id: "stack", label: "Stack", Icon: Layers },
 ];
 
 export function FloatingNav() {
@@ -84,65 +87,61 @@ export function FloatingNav() {
   return (
     <nav
       aria-label="Floating navigation"
-      className={`fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass)] px-2 py-1.5 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl transition-all duration-300 ${
-        isVisible
+      className={`fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-[10px] transition-all duration-300 ${isVisible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"
-      }`}
+        }`}
     >
-      {NAV_ITEMS.map((item) => {
-        const Icon = item.icon;
-        const isActive = activeId === item.id;
-        return (
-          <a
-            key={item.id}
-            href={`#${item.id}`}
-            onClick={() => setActiveId(item.id)}
-            aria-label={item.label}
-            title={item.label}
-            className={`group relative flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
-              isActive
-                ? "bg-[var(--cta-bg)] text-[var(--cta-text)]"
-                : "text-[var(--text-subtle)] hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            <Icon className="h-4 w-4" strokeWidth={1.8} />
-            <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)] opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
-              {item.label}
-            </span>
-          </a>
-        );
-      })}
-
-      <div
-        className="mx-1 h-5 w-px bg-[var(--border-subtle)]"
-        aria-hidden="true"
-      />
-
+      {/* Left pill: Theme Toggle */}
       <button
         type="button"
         onClick={toggleTheme}
         aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
         title={isDark ? "Light mode" : "Dark mode"}
-        className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--text-subtle)] transition-colors hover:bg-[var(--bg-card-hover)] hover:text-[var(--text-primary)]"
+        className="flex h-[46px] w-[46px] cursor-pointer items-center justify-center rounded-[13px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] text-[var(--text-body)] opacity-85 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] hover:opacity-100"
       >
         {isDark ? (
-          <Sun className="h-4 w-4" strokeWidth={1.8} />
+          <Sun className={ICON_CLASS} strokeWidth={ICON_STROKE} />
         ) : (
-          <Moon className="h-4 w-4" strokeWidth={1.8} />
+          <Moon className={ICON_CLASS} strokeWidth={ICON_STROKE} />
         )}
       </button>
 
+      {/* Center pill: 6 Section Icons */}
+      <div className="flex h-[46px] items-center gap-[4px] rounded-[13px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] px-[8px] shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl">
+        {NAV_ITEMS.map(({ id, label, Icon }) => {
+          const isActive = activeId === id;
+          return (
+            <a
+              key={id}
+              href={`#${id}`}
+              onClick={() => setActiveId(id)}
+              aria-label={label}
+              title={label}
+              className={`group relative flex h-[34px] w-[38px] items-center justify-center rounded-[9px] transition-colors ${isActive
+                  ? "text-[var(--text-primary)]"
+                  : "text-[var(--text-subtle)] hover:text-[var(--text-primary)]"
+                }`}
+            >
+              <Icon className={ICON_CLASS} strokeWidth={ICON_STROKE} />
+              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)] opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+                {label}
+              </span>
+            </a>
+          );
+        })}
+      </div>
+
+      {/* Right pill: Get Flux Cursor Icon */}
       <a
         href={PROFILE.getFluxUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Get Flux Template"
         title="Get Flux"
-        className="ml-0.5 hidden h-9 items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 text-[12px] font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--bg-card-hover)] sm:inline-flex"
+        className="flex h-[46px] w-[46px] items-center justify-center rounded-[13px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] text-[var(--text-body)] opacity-85 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] hover:opacity-100"
       >
-        Get Flux
-        <ArrowUpRight className="h-3.5 w-3.5" />
+        <MousePointer2 className={ICON_CLASS} strokeWidth={ICON_STROKE} />
       </a>
     </nav>
   );
