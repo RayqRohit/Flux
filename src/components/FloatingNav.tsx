@@ -1,29 +1,114 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import {
-  Home,
-  Lightbulb,
-  Copy,
-  ShoppingBag,
-  Heart,
-  Layers,
-  Sun,
-  Moon,
-  MousePointer2,
-} from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
-const ICON_CLASS = "h-[20px] w-[20px]";
-const ICON_STROKE = 1.65;
+const SVG_PROPS = {
+  width: 22,
+  height: 22,
+  viewBox: "0 0 256 256",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 16,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true as const,
+};
+
+function SunIcon() {
+  return (
+    <svg {...SVG_PROPS}>
+      <circle cx="128" cy="128" r="56" />
+      <line x1="128" y1="40" x2="128" y2="24" />
+      <line x1="128" y1="232" x2="128" y2="216" />
+      <line x1="65.77" y1="65.77" x2="54.46" y2="54.46" />
+      <line x1="201.54" y1="201.54" x2="190.23" y2="190.23" />
+      <line x1="40" y1="128" x2="24" y2="128" />
+      <line x1="232" y1="128" x2="216" y2="128" />
+      <line x1="65.77" y1="190.23" x2="54.46" y2="201.54" />
+      <line x1="201.54" y1="54.46" x2="190.23" y2="65.77" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg {...SVG_PROPS}>
+      <path d="M210.69 158.18A96.78 96.78 0 0 1 192 160a96.08 96.08 0 0 1-96-96 96.78 96.78 0 0 1 1.82-18.69A8 8 0 0 0 88.24 35.8a96 96 0 1 0 131.96 131.96 8 8 0 0 0-9.51-9.58Z" />
+    </svg>
+  );
+}
+
+function HomeIcon() {
+  return (
+    <svg {...SVG_PROPS}>
+      <path d="M152 208v-48a8 8 0 0 0-8-8h-32a8 8 0 0 0-8 8v48a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8v-92.46a8 8 0 0 1 2.62-5.92l80-72.73a8 8 0 0 1 10.76 0l80 72.73a8 8 0 0 1 2.62 5.92V208a8 8 0 0 1-8 8h-48a8 8 0 0 1-8-8Z" />
+    </svg>
+  );
+}
+
+function LightbulbIcon() {
+  return (
+    <svg {...SVG_PROPS}>
+      <path d="M88 232h80" />
+      <path d="M78.7 167A79.5 79.5 0 0 1 48 104.5C47.8 61.1 82.7 25 126.1 24A80 80 0 0 1 177.2 167.2a24.3 24.3 0 0 0-9.2 19v6a8 8 0 0 1-8 8H96a8 8 0 0 1-8-8v-5.7a24.5 24.5 0 0 0-9.3-19.5Z" />
+      <path d="M136.1 56.8A47.9 47.9 0 0 1 175.2 96" />
+    </svg>
+  );
+}
+
+function BrowsersIcon() {
+  return (
+    <svg {...SVG_PROPS}>
+      <rect x="32" y="80" width="160" height="128" rx="8" />
+      <path d="M64 80V56a8 8 0 0 1 8-8h144a8 8 0 0 1 8 8v112a8 8 0 0 1-8 8h-24" />
+      <line x1="32" y1="112" x2="192" y2="112" />
+    </svg>
+  );
+}
+
+function BagIcon() {
+  return (
+    <svg {...SVG_PROPS}>
+      <rect x="32" y="48" width="192" height="160" rx="8" />
+      <path d="M168 88a40 40 0 0 1-80 0" />
+    </svg>
+  );
+}
+
+function HeartIcon() {
+  return (
+    <svg {...SVG_PROPS}>
+      <path d="M128 224s-96-54.35-96-122a54 54 0 0 1 96-34.18A54 54 0 0 1 224 102c0 67.65-96 122-96 122Z" />
+    </svg>
+  );
+}
+
+function StackIcon() {
+  return (
+    <svg {...SVG_PROPS}>
+      <polygon points="128 32 32 80 128 128 224 80 128 32" />
+      <polyline points="32 128 128 176 224 128" />
+      <polyline points="32 176 128 224 224 176" />
+    </svg>
+  );
+}
+
+function CursorIcon() {
+  return (
+    <svg {...SVG_PROPS}>
+      <path d="M162.35 138.35 210.42 120.73a8 8 0 0 0 .25-14.95L50.85 41.85a8 8 0 0 0-10.44 10.44l63.93 159.82a8 8 0 0 0 14.95-.25l17.62-48.07 49.49 49.49a8 8 0 0 0 11.31 0l14.15-14.15a8 8 0 0 0 0-11.31Z" />
+    </svg>
+  );
+}
 
 const NAV_ITEMS = [
-  { id: "home", label: "Home", Icon: Home },
-  { id: "ventures", label: "Ventures", Icon: Lightbulb },
-  { id: "services", label: "Services", Icon: Copy },
-  { id: "products", label: "Products", Icon: ShoppingBag },
-  { id: "testimonials", label: "Clients", Icon: Heart },
-  { id: "stack", label: "Stack", Icon: Layers },
+  { id: "home", label: "Home", Icon: HomeIcon },
+  { id: "ventures", label: "Ventures", Icon: LightbulbIcon },
+  { id: "services", label: "Services", Icon: BrowsersIcon },
+  { id: "products", label: "Products", Icon: BagIcon },
+  { id: "testimonials", label: "Clients", Icon: HeartIcon },
+  { id: "stack", label: "Stack", Icon: StackIcon },
 ];
 
 export function FloatingNav() {
@@ -87,10 +172,11 @@ export function FloatingNav() {
   return (
     <nav
       aria-label="Floating navigation"
-      className={`fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-[10px] transition-all duration-300 ${isVisible
+      className={`fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-[10px] transition-all duration-300 ${
+        isVisible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"
-        }`}
+      }`}
     >
       {/* Left pill: Theme Toggle */}
       <button
@@ -98,17 +184,13 @@ export function FloatingNav() {
         onClick={toggleTheme}
         aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
         title={isDark ? "Light mode" : "Dark mode"}
-        className="flex h-[46px] w-[46px] cursor-pointer items-center justify-center rounded-[13px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] text-[var(--text-body)] opacity-85 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] hover:opacity-100"
+        className="flex h-[48px] w-[48px] cursor-pointer items-center justify-center rounded-[13px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] text-[var(--text-body)] opacity-85 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] hover:opacity-100"
       >
-        {isDark ? (
-          <Sun className={ICON_CLASS} strokeWidth={ICON_STROKE} />
-        ) : (
-          <Moon className={ICON_CLASS} strokeWidth={ICON_STROKE} />
-        )}
+        {isDark ? <SunIcon /> : <MoonIcon />}
       </button>
 
       {/* Center pill: 6 Section Icons */}
-      <div className="flex h-[46px] items-center gap-[4px] rounded-[13px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] px-[8px] shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl">
+      <div className="flex h-[48px] items-center gap-[4px] rounded-[13px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] px-[8px] shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl">
         {NAV_ITEMS.map(({ id, label, Icon }) => {
           const isActive = activeId === id;
           return (
@@ -118,12 +200,13 @@ export function FloatingNav() {
               onClick={() => setActiveId(id)}
               aria-label={label}
               title={label}
-              className={`group relative flex h-[34px] w-[38px] items-center justify-center rounded-[9px] transition-colors ${isActive
+              className={`group relative flex h-[36px] w-[40px] items-center justify-center rounded-[9px] transition-colors ${
+                isActive
                   ? "text-[var(--text-primary)]"
                   : "text-[var(--text-subtle)] hover:text-[var(--text-primary)]"
-                }`}
+              }`}
             >
-              <Icon className={ICON_CLASS} strokeWidth={ICON_STROKE} />
+              <Icon />
               <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)] opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
                 {label}
               </span>
@@ -139,9 +222,9 @@ export function FloatingNav() {
         rel="noopener noreferrer"
         aria-label="Get Flux Template"
         title="Get Flux"
-        className="flex h-[46px] w-[46px] items-center justify-center rounded-[13px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] text-[var(--text-body)] opacity-85 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] hover:opacity-100"
+        className="flex h-[48px] w-[48px] items-center justify-center rounded-[13px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] text-[var(--text-body)] opacity-85 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] hover:opacity-100"
       >
-        <MousePointer2 className={ICON_CLASS} strokeWidth={ICON_STROKE} />
+        <CursorIcon />
       </a>
     </nav>
   );

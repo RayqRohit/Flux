@@ -30,7 +30,9 @@ export function TechStackSection() {
 
               <div
                 className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center overflow-hidden rounded-[9px] ${
-                  isWhiteIcon ? "bg-white p-[3px]" : ""
+                  isWhiteIcon
+                    ? "border border-[var(--border-subtle)] bg-white p-[3px]"
+                    : ""
                 }`}
               >
                 <img

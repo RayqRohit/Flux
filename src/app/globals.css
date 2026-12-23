@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #ffffff;
-  --bg-border: #e8e8e8;
-  --bg-card: #f7f7f7;
-  --bg-card-hover: #f5f5f5;
-  --bg-surface-border: #e8e8e8;
-  --bg-glass: rgba(255, 255, 255, 0.78);
-  --bg-elevated: #ffffff;
-  --text-primary: #000000;
-  --text-secondary: #ababab;
-  --text-body: rgba(0, 0, 0, 0.8);
-  --text-muted: #7d7d7d;
-  --text-subtle: rgba(0, 0, 0, 0.5);
-  --border-subtle: #e8e8e8;
-  --border-strong: #d9d9d9;
-  --shadow-soft: rgba(153, 153, 153, 0.2);
-  --divider-fade: rgba(0, 0, 0, 0.07);
-  --cta-bg: #000000;
-  --cta-text: #ffffff;
+  --bg-page: #f5f5f3;
+  --bg-border: #e4e4e0;
+  --bg-card: #fcfcfa;
+  --bg-card-hover: #efefeb;
+  --bg-surface-border: #e0e0db;
+  --bg-glass: rgba(252, 252, 250, 0.84);
+  --bg-elevated: #fcfcfa;
+  --text-primary: #141413;
+  --text-secondary: #8c8c88;
+  --text-body: rgba(20, 20, 19, 0.78);
+  --text-muted: #6b6b66;
+  --text-subtle: rgba(20, 20, 19, 0.55);
+  --border-subtle: #e4e4e0;
+  --border-strong: #d1d1cb;
+  --shadow-soft: rgba(0, 0, 0, 0.07);
+  --divider-fade: rgba(20, 20, 19, 0.09);
+  --cta-bg: #141413;
+  --cta-text: #fcfcfa;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -80,6 +80,15 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 @keyframes marquee {
@@ -126,8 +135,8 @@ body {
   scrollbar-width: none;
 }
 
-/* Subtle selection styling */
+/* Subtle greyish selection styling for both light and dark modes */
 ::selection {
-  background-color: var(--text-primary);
-  color: var(--bg-page);
+  background-color: rgba(140, 140, 140, 0.32);
+  color: inherit;
 }

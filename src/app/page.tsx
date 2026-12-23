@@ -7,11 +7,12 @@ import { TechStackSection } from "@/components/TechStackSection";
 import { CtaFooter } from "@/components/CtaFooter";
 import { FloatingNav } from "@/components/FloatingNav";
 import { KeyboardEmailHandler } from "@/components/KeyboardEmailHandler";
-import { Divider } from "@/components/Divider";
+import { OverlayScrollbar } from "@/components/OverlayScrollbar";
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-[var(--bg-page)]">
+      <OverlayScrollbar />
       <KeyboardEmailHandler />
 
       <div className="mx-auto flex w-full max-w-[600px] flex-col gap-12 px-5 sm:px-0">

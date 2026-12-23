@@ -45,7 +45,7 @@ export function VenturesSection() {
         href={VENTURE.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex h-[280px] w-full flex-col justify-end overflow-hidden rounded-[10px] border border-dashed border-[var(--border-subtle)] bg-[var(--bg-card)] px-[30px] pb-[34px] transition-colors hover:border-[var(--border-strong)]"
+        className="group relative flex h-[280px] w-full flex-col justify-end overflow-hidden rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)] px-[30px] pb-[34px] transition-colors hover:border-[var(--text-secondary)]"
       >
         {/* Diagonal tilted background ticker grid — crisp, no dark overlay */}
         <div
