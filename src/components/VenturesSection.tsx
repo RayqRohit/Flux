@@ -45,7 +45,7 @@ export function VenturesSection() {
         href={VENTURE.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex h-[395px] w-full flex-col justify-end overflow-hidden rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)] px-[26px] pb-[28px] transition-colors hover:border-[var(--text-secondary)] sm:h-[280px] sm:px-[30px] sm:pb-[34px]"
+        className="group relative flex h-[395px] w-full flex-col justify-end overflow-hidden rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)] px-[26px] pb-[28px] transition-colors hover:border-[var(--text-secondary)] sm:h-[280px] sm:px-[30px] sm:pb-[34px] 2xl:h-[310px]"
       >
         {/* Diagonal tilted background ticker grid — crisp, no dark overlay */}
         <div
@@ -85,19 +85,19 @@ export function VenturesSection() {
         {/* Card Content */}
         <div className="relative z-[2] flex flex-col items-start gap-[10px]">
           <div className="flex items-center gap-[10px]">
-            <div className="h-[25px] w-[25px] shrink-0 overflow-hidden rounded-[6px] shadow-[0_1px_1px_rgba(0,0,0,0.25)]">
+            <div className="h-[25px] w-[25px] shrink-0 overflow-hidden rounded-[6px] shadow-[0_1px_1px_rgba(0,0,0,0.25)] 2xl:h-[30px] 2xl:w-[30px]">
               <img
                 src={VENTURE.logo}
                 alt={VENTURE.name}
                 className="h-full w-full object-cover"
               />
             </div>
-            <h3 className="text-[19px] font-medium leading-[1.3] text-[var(--text-primary)]">
+            <h3 className="text-[19px] font-medium leading-[1.3] text-[var(--text-primary)] 2xl:text-[22px]">
               {VENTURE.name}
             </h3>
           </div>
 
-          <p className="max-w-[300px] text-[13px] font-normal leading-[1.8] text-[var(--text-body)] opacity-70">
+          <p className="max-w-[300px] text-[13px] font-normal leading-[1.8] text-[var(--text-body)] opacity-70 2xl:max-w-[360px] 2xl:text-[15px]">
             {VENTURE.description}
           </p>
 

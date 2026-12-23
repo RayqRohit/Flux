@@ -106,15 +106,15 @@ export function ServicesSection() {
             {/* Title + Price inline + Description */}
             <div className="flex flex-col gap-[12px] sm:gap-[8px]">
               <div className="flex flex-wrap items-center gap-[10px]">
-                <h3 className="text-[18.5px] font-medium leading-[1.3] text-[var(--text-primary)] sm:text-[21px]">
+                <h3 className="text-[18.5px] font-medium leading-[1.3] text-[var(--text-primary)] sm:text-[21px] 2xl:text-[23px]">
                   {service.title}
                 </h3>
-                <span className="inline-flex items-center rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-2.5 py-0.5 text-[12.5px] font-normal leading-[1.4] text-[var(--text-body)] sm:text-[13px]">
+                <span className="inline-flex items-center rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-2.5 py-0.5 text-[12.5px] font-normal leading-[1.4] text-[var(--text-body)] sm:text-[13px] 2xl:text-[14px]">
                   {service.price}
                 </span>
               </div>
 
-              <p className="text-[14.5px] font-normal leading-[1.7] text-[var(--text-body)] sm:text-[15px]">
+              <p className="text-[14.5px] font-normal leading-[1.7] text-[var(--text-body)] sm:text-[15px] 2xl:text-[16px]">
                 {service.description}
               </p>
             </div>
@@ -123,7 +123,7 @@ export function ServicesSection() {
             <div className="flex flex-wrap items-center gap-[10px] pt-0.5">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="group/btn inline-flex h-[37px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-4 text-[13.5px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] sm:h-[38px] sm:px-4.5 sm:text-[14px]"
+                className="group/btn inline-flex h-[37px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-4 text-[13.5px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] sm:h-[38px] sm:px-4.5 sm:text-[14px] 2xl:h-[42px] 2xl:px-5 2xl:text-[15px]"
               >
                 <RollingText>Get Started</RollingText>
               </a>
@@ -131,7 +131,7 @@ export function ServicesSection() {
                 href={service.ctaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/btn inline-flex h-[37px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-transparent px-4 text-[13.5px] font-normal text-[var(--text-body)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] sm:h-[38px] sm:px-4.5 sm:text-[14px]"
+                className="group/btn inline-flex h-[37px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-transparent px-4 text-[13.5px] font-normal text-[var(--text-body)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] sm:h-[38px] sm:px-4.5 sm:text-[14px] 2xl:h-[42px] 2xl:px-5 2xl:text-[15px]"
               >
                 <RollingText>Book a Call</RollingText>
               </a>

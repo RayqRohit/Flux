@@ -172,7 +172,7 @@ export function FloatingNav() {
   return (
     <nav
       aria-label="Floating navigation"
-      className={`fixed bottom-4 left-1/2 z-40 flex max-w-[calc(100vw-16px)] -translate-x-1/2 items-center gap-[6px] transition-all duration-300 sm:bottom-5 sm:gap-[10px] ${
+      className={`fixed bottom-4 left-1/2 z-40 flex max-w-[calc(100vw-16px)] -translate-x-1/2 items-center gap-[6px] transition-all duration-300 sm:bottom-5 sm:gap-[10px] 2xl:bottom-7 2xl:gap-[12px] min-[1920px]:gap-[14px] ${
         isVisible
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"
@@ -184,15 +184,15 @@ export function FloatingNav() {
         onClick={toggleTheme}
         aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
         title={isDark ? "Light mode" : "Dark mode"}
-        className="flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] text-[var(--text-body)] opacity-85 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] hover:opacity-100 sm:h-[48px] sm:w-[48px] sm:rounded-[13px]"
+        className="flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] text-[var(--text-body)] opacity-85 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] hover:opacity-100 sm:h-[48px] sm:w-[48px] sm:rounded-[13px] 2xl:h-[58px] 2xl:w-[58px] 2xl:rounded-[15px] min-[1920px]:h-[62px] min-[1920px]:w-[62px]"
       >
-        <span className="scale-[0.86] sm:scale-100">
+        <span className="scale-[0.86] sm:scale-100 2xl:scale-[1.18] min-[1920px]:scale-[1.25]">
           {isDark ? <SunIcon /> : <MoonIcon />}
         </span>
       </button>
 
       {/* Center pill: 6 Section Icons */}
-      <div className="flex h-[42px] items-center gap-[2px] rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] px-[6px] shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl sm:h-[48px] sm:gap-[4px] sm:rounded-[13px] sm:px-[8px]">
+      <div className="flex h-[42px] items-center gap-[2px] rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] px-[6px] shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl sm:h-[48px] sm:gap-[4px] sm:rounded-[13px] sm:px-[8px] 2xl:h-[58px] 2xl:gap-[10px] 2xl:rounded-[15px] 2xl:px-[14px] min-[1920px]:h-[62px] min-[1920px]:gap-[12px] min-[1920px]:px-[16px]">
         {NAV_ITEMS.map(({ id, label, Icon }) => {
           const isActive = activeId === id;
           return (
@@ -202,13 +202,13 @@ export function FloatingNav() {
               onClick={() => setActiveId(id)}
               aria-label={label}
               title={label}
-              className={`group relative flex h-[32px] w-[32px] items-center justify-center rounded-[9px] transition-colors sm:h-[36px] sm:w-[40px] ${
+              className={`group relative flex h-[32px] w-[32px] items-center justify-center rounded-[9px] transition-colors sm:h-[36px] sm:w-[40px] 2xl:h-[46px] 2xl:w-[52px] min-[1920px]:w-[58px] ${
                 isActive
                   ? "text-[var(--text-primary)]"
                   : "text-[var(--text-subtle)] hover:text-[var(--text-primary)]"
               }`}
             >
-              <span className="scale-[0.86] sm:scale-100">
+              <span className="scale-[0.86] sm:scale-100 2xl:scale-[1.18] min-[1920px]:scale-[1.25]">
                 <Icon />
               </span>
               <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)] opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
@@ -226,9 +226,9 @@ export function FloatingNav() {
         rel="noopener noreferrer"
         aria-label="Get Flux Template"
         title="Get Flux"
-        className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] text-[var(--text-body)] opacity-85 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] hover:opacity-100 sm:h-[48px] sm:w-[48px] sm:rounded-[13px]"
+        className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] text-[var(--text-body)] opacity-85 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] hover:opacity-100 sm:h-[48px] sm:w-[48px] sm:rounded-[13px] 2xl:h-[58px] 2xl:w-[58px] 2xl:rounded-[15px] min-[1920px]:h-[62px] min-[1920px]:w-[62px]"
       >
-        <span className="scale-[0.86] sm:scale-100">
+        <span className="scale-[0.86] sm:scale-100 2xl:scale-[1.18] min-[1920px]:scale-[1.25]">
           <CursorIcon />
         </span>
       </a>

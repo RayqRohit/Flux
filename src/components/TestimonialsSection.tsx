@@ -81,10 +81,10 @@ export function TestimonialsSection() {
                     />
                   </div>
                   <div className="flex flex-col gap-[1px]">
-                    <span className="text-[15px] font-medium leading-[1.3] text-[var(--text-primary)]">
+                    <span className="text-[15px] font-medium leading-[1.3] text-[var(--text-primary)] 2xl:text-[17px]">
                       {current.name}
                     </span>
-                    <span className="text-[12px] font-normal leading-[1.5] text-[var(--text-body)] opacity-70">
+                    <span className="text-[12px] font-normal leading-[1.5] text-[var(--text-body)] opacity-70 2xl:text-[13.5px]">
                       {current.role}
                     </span>
                   </div>
@@ -94,7 +94,7 @@ export function TestimonialsSection() {
               </div>
 
               {/* Quote */}
-              <p className="min-h-[120px] text-[14.5px] font-normal leading-[1.75] text-[var(--text-primary)] sm:text-[17.5px] sm:leading-[1.82]">
+              <p className="min-h-[120px] text-[14.5px] font-normal leading-[1.75] text-[var(--text-primary)] sm:text-[17.5px] sm:leading-[1.82] 2xl:text-[19.5px]">
                 {current.quote}
               </p>
 

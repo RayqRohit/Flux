@@ -29,7 +29,7 @@ export function TechStackSection() {
               />
 
               <div
-                className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center overflow-hidden rounded-[9px] ${
+                className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center overflow-hidden rounded-[9px] 2xl:h-[46px] 2xl:w-[46px] ${
                   isWhiteIcon
                     ? "border border-[var(--border-subtle)] bg-white p-[3px]"
                     : ""
@@ -45,10 +45,10 @@ export function TechStackSection() {
               </div>
 
               <div className="flex min-w-0 flex-col gap-[1px]">
-                <span className="truncate text-[15px] font-medium leading-[1.3] text-[var(--text-primary)]">
+                <span className="truncate text-[15px] font-medium leading-[1.3] text-[var(--text-primary)] 2xl:text-[16.5px]">
                   {tool.name}
                 </span>
-                <span className="truncate text-[12px] font-normal leading-[1.4] text-[var(--text-body)] opacity-70">
+                <span className="truncate text-[12px] font-normal leading-[1.4] text-[var(--text-body)] opacity-70 2xl:text-[13px]">
                   {tool.description}
                 </span>
               </div>

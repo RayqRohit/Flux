@@ -16,6 +16,8 @@ function getGap(vw: number) {
 }
 
 function getSlideWidth(vw: number) {
+  if (vw >= 1920) return 880;
+  if (vw >= 1536) return 820;
   if (vw >= 1024) return 660;
   if (vw >= 640) return 540;
   return Math.round(vw * 0.72);
@@ -185,7 +187,7 @@ export function LatestWorkSlideshow() {
         isDragging ? "cursor-grabbing" : "cursor-grab"
       }`}
     >
-      <div className="relative h-[200px] w-full sm:h-[385px] lg:h-[475px]">
+      <div className="relative h-[200px] w-full sm:h-[385px] lg:h-[475px] 2xl:h-[580px] min-[1920px]:h-[620px]">
         {SLOT_OFFSETS.map((offset, i) => {
           const initialSlide = SLIDES[wrapMod(offset, COUNT)];
           return (

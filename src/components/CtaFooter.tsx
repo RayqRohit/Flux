@@ -38,17 +38,17 @@ export function CtaFooter() {
               <HandWaveIcon />
             </div>
 
-            <h2 className="text-[22px] font-medium leading-[1.3] tracking-[-0.02em] text-[var(--text-primary)]">
+            <h2 className="text-[22px] font-medium leading-[1.3] tracking-[-0.02em] text-[var(--text-primary)] 2xl:text-[26px]">
               {CTA_DATA.title}
             </h2>
-            <p className="max-w-[280px] text-[14px] leading-[1.7] text-[var(--text-body)] opacity-80">
+            <p className="max-w-[280px] text-[14px] leading-[1.7] text-[var(--text-body)] opacity-80 2xl:max-w-[330px] 2xl:text-[15.5px]">
               {CTA_DATA.description}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="group/btn inline-flex h-[40px] items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-5 text-[14px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
+                className="group/btn inline-flex h-[40px] items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-5 text-[14px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] 2xl:h-[44px] 2xl:px-6 2xl:text-[15px]"
               >
                 <RollingText>{CTA_DATA.buttonLabel}</RollingText>
               </a>
