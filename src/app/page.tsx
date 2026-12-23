@@ -18,11 +18,8 @@ export default function Home() {
         <HeroSection />
         <VenturesSection />
         <ServicesSection />
-        <Divider />
         <ProductsSection />
-        <Divider />
         <TestimonialsSection />
-        <Divider />
         <TechStackSection />
         <Divider />
         <CtaFooter />

@@ -1,8 +1,28 @@
 "use client";
 
-import { ArrowUpRight, Lightbulb } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { VENTURE } from "@/data/portfolio";
 import { SectionHeading } from "./SectionHeading";
+
+function LightbulbIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 256 256"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="16"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M88 232h80" />
+      <path d="M78.7 167A79.5 79.5 0 0 1 48 104.5C47.8 61.1 82.7 25 126.1 24A80 80 0 0 1 177.2 167.2a24.3 24.3 0 0 0-9.2 19v6a8 8 0 0 1-8 8H96a8 8 0 0 1-8-8v-5.7a24.5 24.5 0 0 0-9.3-19.5Z" />
+      <path d="M136.1 56.8A47.9 47.9 0 0 1 175.2 96" />
+    </svg>
+  );
+}
 
 export function VenturesSection() {
   const row1 = [...VENTURE.tickerImages, ...VENTURE.tickerImages];
@@ -16,7 +36,7 @@ export function VenturesSection() {
   return (
     <section id="ventures" className="flex flex-col gap-[25px] py-8">
       <SectionHeading
-        icon={<Lightbulb className="h-[19px] w-[19px]" strokeWidth={1.6} />}
+        icon={<LightbulbIcon />}
         title="Ventures"
         description="Projects I'm currently building."
       />
@@ -25,18 +45,18 @@ export function VenturesSection() {
         href={VENTURE.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex h-[238px] w-full flex-col justify-end overflow-hidden rounded-[10px] border border-dashed border-[var(--border-subtle)] bg-[var(--bg-card)] px-[30px] pb-[28px] transition-colors hover:border-[var(--border-strong)]"
+        className="group relative flex h-[280px] w-full flex-col justify-end overflow-hidden rounded-[10px] border border-dashed border-[var(--border-subtle)] bg-[var(--bg-card)] px-[30px] pb-[34px] transition-colors hover:border-[var(--border-strong)]"
       >
-        {/* Diagonal tilted background ticker grid */}
+        {/* Diagonal tilted background ticker grid — crisp, no dark overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-[90px] -top-[165px] z-[1] flex w-[680px] rotate-[24deg] flex-col gap-[6px] opacity-90 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="pointer-events-none absolute -right-[65px] -top-[185px] z-[1] flex w-[680px] rotate-[24deg] flex-col gap-[6px] opacity-100 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         >
           <div className="animate-marquee flex gap-[6px]" style={{ animationDuration: "36s" }}>
             {row1.map((src, idx) => (
               <div
                 key={`r1-${src}-${idx}`}
-                className="h-[158px] w-[224px] shrink-0 overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
+                className="h-[160px] w-[228px] shrink-0 overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
               >
                 <img
                   src={src}
@@ -50,7 +70,7 @@ export function VenturesSection() {
             {row2.map((src, idx) => (
               <div
                 key={`r2-${src}-${idx}`}
-                className="h-[158px] w-[224px] shrink-0 overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
+                className="h-[160px] w-[228px] shrink-0 overflow-hidden rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
               >
                 <img
                   src={src}
@@ -61,16 +81,6 @@ export function VenturesSection() {
             ))}
           </div>
         </div>
-
-        {/* Gradient scrim so text stays ultra crisp */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[1]"
-          style={{
-            background:
-              "linear-gradient(52deg, var(--bg-card) 22%, color-mix(in srgb, var(--bg-card) 92%, transparent) 44%, color-mix(in srgb, var(--bg-card) 35%, transparent) 72%, transparent 100%)",
-          }}
-        />
 
         {/* Card Content */}
         <div className="relative z-[2] flex flex-col items-start gap-[10px]">

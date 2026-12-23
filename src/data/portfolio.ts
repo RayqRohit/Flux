@@ -169,12 +169,12 @@ export const TESTIMONIALS: TestimonialItem[] = [
     rating: 5,
   },
   {
-    id: "marcus-reed",
-    name: "Marcus Reed",
-    role: "Founder at Studio North",
+    id: "sophia-patel",
+    name: "Sophia Patel",
+    role: "CEO at Luminary Labs",
     avatar: "/images/6vqryr0BhDqsIEYWnYkcHZDLKA17f5.jpg",
     quote:
-      "Working with Aiden was seamless from start to finish. He nailed the aesthetic on the first draft and delivered a blazing-fast website that immediately boosted our client inquiries.",
+      "Flux Template exceeded my expectations at every turn. Its minimalist yet striking aesthetic gave my projects the spotlight they deserved. Clients have responded positively to the professional look it lends to my portfolio.",
     rating: 5,
   },
   {
@@ -183,7 +183,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: "Product Lead at Cloudline",
     avatar: "/images/ciRIh1vUOKyFGLPEkLgPKwCvbVU17f5.png",
     quote:
-      "Every detail—from typography rhythm to subtle hover states—felt intentional and refined. Our marketing team can now ship new landing pages in minutes without touching code.",
+      "Every single detail—from typography rhythm to subtle hover states—felt intentional and deeply refined. Our marketing team can now ship new landing pages in minutes without touching code, keeping our whole brand sharp and consistent.",
     rating: 5,
   },
   {
@@ -192,7 +192,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     role: "Indie Maker & Designer",
     avatar: "/images/nH8UngonHGpnGKkd9wKaWu20qk817f5.jpg",
     quote:
-      "Cleanest minimal portfolio template I've ever used. It puts the work front and center while still giving you thoughtful interactive touches that make visitors smile.",
+      "Cleanest minimal portfolio template I have ever used for my work. It puts every project front and center while still giving visitors thoughtful interactive touches that make browsing effortless, memorable, and genuinely fun to explore.",
     rating: 5,
   },
 ];

@@ -2,9 +2,49 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Layers, Info, Check, X, ArrowUpRight } from "lucide-react";
-import { SERVICES, type ServiceItem } from "@/data/portfolio";
+import { Check, X, ArrowUpRight, Plus } from "lucide-react";
+import { PROFILE, SERVICES, type ServiceItem } from "@/data/portfolio";
 import { SectionHeading } from "./SectionHeading";
+
+function ServicesIcon() {
+  return (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 256 256"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="16"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="40" y="72" width="144" height="112" rx="12" />
+      <path d="M88 72V56a12 12 0 0 1 12-12h104a12 12 0 0 1 12 12v88a12 12 0 0 1-12 12h-20" />
+    </svg>
+  );
+}
+
+function FramerMark() {
+  return (
+    <svg
+      width="26"
+      height="26"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="text-[var(--text-primary)]"
+    >
+      <path d="M5 3h14v6h-7L5 3Z" />
+      <path d="M5 9h7l7 6H5V9Z" />
+      <path d="M5 15h7v6l-7-6Z" />
+    </svg>
+  );
+}
 
 export function ServicesSection() {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(
@@ -21,57 +61,65 @@ export function ServicesSection() {
   }, [selectedService]);
 
   return (
-    <section id="services" className="flex flex-col gap-4">
+    <section id="services" className="flex flex-col gap-[25px] pt-4">
       <SectionHeading
-        icon={<Layers className="h-[19px] w-[19px]" strokeWidth={1.6} />}
+        icon={<ServicesIcon />}
         title="Services I offer"
         description="Let's work together on your next amazing website."
       />
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-[20px]">
         {SERVICES.map((service) => (
           <div
             key={service.id}
-            className="flex flex-col gap-4 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 transition-colors hover:border-[var(--border-strong)]"
+            className="relative flex flex-col gap-[18px] rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-[22px] py-[24px] transition-colors hover:border-[var(--border-strong)]"
           >
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div className="flex flex-col gap-1.5">
-                <h3 className="text-[19px] font-medium leading-[1.3] text-[var(--text-primary)]">
+            {/* Top-right + More Info button */}
+            <button
+              type="button"
+              onClick={() => setSelectedService(service)}
+              className="absolute right-[14px] top-[14px] inline-flex items-center gap-1 rounded-[6px] bg-[var(--bg-card-hover)] px-3 py-1.5 text-[12px] font-medium text-[var(--text-body)] transition-colors hover:text-[var(--text-primary)]"
+            >
+              <Plus className="h-3.5 w-3.5" strokeWidth={2} />
+              More Info
+            </button>
+
+            {/* Framer Logo Mark */}
+            <div className="pt-0.5">
+              <FramerMark />
+            </div>
+
+            {/* Title + Price inline + Description */}
+            <div className="flex flex-col gap-[8px]">
+              <div className="flex flex-wrap items-center gap-[10px]">
+                <h3 className="text-[21px] font-medium leading-[1.3] text-[var(--text-primary)]">
                   {service.title}
                 </h3>
-                <span className="inline-flex w-fit items-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--text-body)]">
+                <span className="inline-flex items-center rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-2.5 py-0.5 text-[13px] font-normal leading-[1.4] text-[var(--text-body)]">
                   {service.price}
                 </span>
               </div>
 
-              <button
-                type="button"
-                onClick={() => setSelectedService(service)}
-                className="inline-flex items-center gap-1.5 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--text-body)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-              >
-                <Info className="h-3.5 w-3.5" />
-                More Info
-              </button>
+              <p className="text-[15px] font-normal leading-[1.7] text-[var(--text-body)]">
+                {service.description}
+              </p>
             </div>
 
-            <p className="text-[14px] leading-[1.7] text-[var(--text-body)]">
-              {service.description}
-            </p>
-
-            <div>
+            {/* Side-by-side Action Buttons */}
+            <div className="flex flex-wrap items-center gap-[10px] pt-0.5">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="inline-flex h-[38px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-4.5 text-[14px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
+              >
+                Get Started
+              </a>
               <a
                 href={service.ctaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex h-9 w-[132px] items-center justify-center overflow-hidden rounded-[7px] border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[13px] font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--cta-bg)] hover:text-[var(--cta-text)]"
+                className="inline-flex h-[38px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-transparent px-4.5 text-[14px] font-normal text-[var(--text-body)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
               >
-                <span className="transition-transform duration-200 group-hover:-translate-y-7">
-                  Get Started
-                </span>
-                <span className="absolute inline-flex translate-y-7 items-center gap-1 transition-transform duration-200 group-hover:translate-y-0">
-                  Book a Call
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
+                Book a Call
               </a>
             </div>
           </div>
