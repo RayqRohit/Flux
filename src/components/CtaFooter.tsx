@@ -1,6 +1,20 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { CTA_DATA, PROFILE } from "@/data/portfolio";
 import { SocialIcons } from "./SocialIcons";
 import { RollingText } from "./RollingText";
+
+function formatVadodaraTime() {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Kolkata",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  })
+    .format(new Date())
+    .toLowerCase();
+}
 
 function HandWaveIcon() {
   return (
@@ -28,6 +42,14 @@ function HandWaveIcon() {
 }
 
 export function CtaFooter() {
+  const [localTime, setLocalTime] = useState<string>("");
+
+  useEffect(() => {
+    setLocalTime(formatVadodaraTime());
+    const id = setInterval(() => setLocalTime(formatVadodaraTime()), 15_000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <div className="flex flex-col gap-7 pb-28">
       {/* CTA Card */}
@@ -80,18 +102,17 @@ export function CtaFooter() {
 
       {/* Footer */}
       <footer className="flex flex-col items-center justify-between gap-4 pt-1 text-center sm:flex-row sm:items-center sm:text-left">
-        <p className="text-[12.5px] leading-[1.6] text-[var(--text-muted)]">
-          © 2026{" "}
-          <span className="text-[var(--text-primary)]">{PROFILE.name}</span> —
-          AI Automation &amp; SaaS • Built with{" "}
-          <a
-            href="https://nextjs.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--text-primary)] underline-offset-4 hover:underline"
+        <p className="inline-flex items-center gap-1.5 text-[13px] leading-[1.6] text-[var(--text-muted)]">
+          <span>
+            {localTime ? `${localTime} in Vadodara, India` : "Vadodara, India"}
+          </span>
+          <svg
+            viewBox="0 0 24 24"
+            className="h-[13px] w-[13px] shrink-0 fill-current"
+            aria-hidden="true"
           >
-            Next.js
-          </a>
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
         </p>
 
         <SocialIcons />
