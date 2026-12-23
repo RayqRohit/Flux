@@ -28,7 +28,7 @@ export function KeyboardEmailHandler() {
       }
 
       setShowToast(true);
-      navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
+      navigator.clipboard?.writeText(PROFILE.email).catch(() => { });
       window.location.href = `mailto:${PROFILE.email}`;
 
       setTimeout(() => setShowToast(false), 2600);
