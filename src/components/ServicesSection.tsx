@@ -1,12 +1,37 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, X, ArrowUpRight, Plus, Sparkles, Workflow } from "lucide-react";
-import { PROFILE, SERVICES, type ServiceItem } from "@/data/portfolio";
+import { SERVICES, type ServiceItem } from "@/data/portfolio";
 import { useModalLock } from "@/hooks/useModalLock";
 import { SectionHeading } from "./SectionHeading";
 import { RollingText } from "./RollingText";
+
+function HandWaveIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 256 256"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="18"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="text-[var(--text-primary)]"
+    >
+      <path d="M98 62.6 86 41.8a20 20 0 0 1 34.6-20l30 52" />
+      <path d="M74.4 97.6 54.8 63.8a20 20 0 0 1 34.6-20l26.6 46" />
+      <path d="M126 112.4 102 70.8" />
+      <path d="M59.4 139.6 38.6 103.6a20 20 0 0 1 34.6-20l22.4 38.8" />
+      <path d="M163 118a20 20 0 0 1 34.6-20l20.8 36c21.8 37.8 9.2 86-28.4 107.6s-85.8 9.2-107.6-28.4l-23-39.8" />
+      <path d="M192 52a56 56 0 0 1 28 32" />
+      <path d="M78 214a56 56 0 0 1-30-26" />
+    </svg>
+  );
+}
 
 function ServicesIcon() {
   return (
@@ -50,9 +75,52 @@ export function ServicesSection() {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(
     null
   );
+  const [getStartedService, setGetStartedService] =
+    useState<ServiceItem | null>(null);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [submitState, setSubmitState] = useState<
+    "idle" | "submitting" | "success"
+  >("idle");
+  const submitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const closeService = useCallback(() => setSelectedService(null), []);
-  useModalLock(Boolean(selectedService), closeService);
+  const clearSubmitTimer = useCallback(() => {
+    if (submitTimerRef.current) {
+      clearTimeout(submitTimerRef.current);
+      submitTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearSubmitTimer, [clearSubmitTimer]);
+
+  const closeAll = useCallback(() => {
+    clearSubmitTimer();
+    setSelectedService(null);
+    setGetStartedService(null);
+    setSubmitState("idle");
+  }, [clearSubmitTimer]);
+
+  useModalLock(Boolean(selectedService || getStartedService), closeAll);
+
+  const openGetStarted = (service: ServiceItem) => {
+    clearSubmitTimer();
+    setFormData({ name: "", email: "", message: "" });
+    setSubmitState("idle");
+    setGetStartedService(service);
+  };
+
+  const handleGetStartedSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (submitState !== "idle") return;
+    setSubmitState("submitting");
+    clearSubmitTimer();
+    submitTimerRef.current = setTimeout(() => {
+      setSubmitState("success");
+    }, 550);
+  };
 
   return (
     <section id="services" className="flex flex-col gap-[25px]">
@@ -105,12 +173,13 @@ export function ServicesSection() {
 
             {/* Side-by-side Action Buttons */}
             <div className="flex flex-wrap items-center gap-[10px] pt-0.5">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="group/btn inline-flex h-[37px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-4 text-[13.5px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] sm:h-[38px] sm:px-4.5 sm:text-[14px] 2xl:h-[42px] 2xl:px-5 2xl:text-[15px]"
+              <button
+                type="button"
+                onClick={() => openGetStarted(service)}
+                className="group/btn inline-flex h-[37px] cursor-pointer items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-4 text-[13.5px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] sm:h-[38px] sm:px-4.5 sm:text-[14px] 2xl:h-[42px] 2xl:px-5 2xl:text-[15px]"
               >
                 <RollingText>Get Started</RollingText>
-              </a>
+              </button>
               <a
                 href={service.ctaHref}
                 target="_blank"
@@ -123,6 +192,140 @@ export function ServicesSection() {
           </div>
         ))}
       </div>
+
+      {/* Get Started Contact Form Modal */}
+      <AnimatePresence>
+        {getStartedService && (
+          <motion.div
+            data-lenis-prevent
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeAll}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-[460px] rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 shadow-2xl sm:p-7"
+            >
+              <button
+                type="button"
+                onClick={closeAll}
+                aria-label="Close contact form"
+                className="absolute right-4 top-4 flex h-8 w-8 cursor-pointer items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-subtle)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+
+              <div className="mb-4">
+                <HandWaveIcon />
+              </div>
+
+              <h3 className="text-[20px] font-medium leading-[1.3] text-[var(--text-primary)]">
+                {getStartedService.title}
+              </h3>
+              <p className="mt-2 max-w-[360px] text-[14px] leading-[1.65] text-[var(--text-body)]">
+                Fill in the form below, and I&apos;ll reach out to you as soon
+                as humanly possible.
+              </p>
+
+              <div className="mt-5">
+                <AnimatePresence mode="wait">
+                  {submitState === "success" ? (
+                    <motion.div
+                      key="success"
+                      initial={{ opacity: 0, scale: 0.7 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.85 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 340,
+                        damping: 22,
+                        delay: 0.08,
+                      }}
+                      className="flex min-h-[238px] flex-col items-center justify-center"
+                    >
+                      <div className="flex h-[56px] w-[56px] items-center justify-center rounded-full bg-[var(--cta-bg)] text-[var(--cta-text)] shadow-lg">
+                        <Check className="h-6 w-6" strokeWidth={2.6} />
+                      </div>
+                    </motion.div>
+                  ) : (
+                    <motion.form
+                      key="form"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.2 }}
+                      onSubmit={handleGetStartedSubmit}
+                      className="flex flex-col gap-3"
+                    >
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <input
+                          type="text"
+                          required
+                          placeholder="Name"
+                          aria-label="Name"
+                          value={formData.name}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              name: e.target.value,
+                            }))
+                          }
+                          className="h-[42px] w-full rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                        />
+                        <input
+                          type="email"
+                          required
+                          placeholder="Email"
+                          aria-label="Email"
+                          value={formData.email}
+                          onChange={(e) =>
+                            setFormData((prev) => ({
+                              ...prev,
+                              email: e.target.value,
+                            }))
+                          }
+                          className="h-[42px] w-full rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                        />
+                      </div>
+
+                      <textarea
+                        required
+                        rows={5}
+                        placeholder="Message"
+                        aria-label="Message"
+                        value={formData.message}
+                        onChange={(e) =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            message: e.target.value,
+                          }))
+                        }
+                        className="min-h-[130px] w-full resize-y rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3.5 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)] focus:outline-none"
+                      />
+
+                      <button
+                        type="submit"
+                        disabled={submitState === "submitting"}
+                        className="mt-0.5 inline-flex h-[44px] w-full cursor-pointer items-center justify-center rounded-[8px] bg-[var(--cta-bg)] text-[14px] font-medium text-[var(--cta-text)] transition-opacity hover:opacity-90 disabled:cursor-wait disabled:opacity-75"
+                      >
+                        {submitState === "submitting"
+                          ? "Sending..."
+                          : "Send Message"}
+                      </button>
+                    </motion.form>
+                  )}
+                </AnimatePresence>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Service More Info Overlay */}
       <AnimatePresence>
