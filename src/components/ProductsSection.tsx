@@ -251,7 +251,7 @@ export function ProductsSection() {
         </div>
 
         {/* 4 Centered Pagination Dots */}
-        <div className="flex items-center justify-center gap-1.5">
+        <div className="flex items-center justify-center gap-0">
           {POPULAR_PRODUCTS.map((product, idx) => {
             const isActive = idx === activeDot;
             return (
@@ -260,12 +260,16 @@ export function ProductsSection() {
                 type="button"
                 aria-label={`Show product ${idx + 1}`}
                 onClick={() => goToDot(idx)}
-                className={`h-[7px] w-[7px] cursor-pointer rounded-full transition-all duration-200 ${
-                  isActive
-                    ? "bg-[var(--text-primary)] opacity-100"
-                    : "bg-[var(--text-primary)] opacity-25 hover:opacity-50"
-                }`}
-              />
+                className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full"
+              >
+                <span
+                  className={`h-[7px] w-[7px] rounded-full transition-all duration-200 ${
+                    isActive
+                      ? "bg-[var(--text-primary)] opacity-100"
+                      : "bg-[var(--text-primary)] opacity-25 hover:opacity-50"
+                  }`}
+                />
+              </button>
             );
           })}
         </div>

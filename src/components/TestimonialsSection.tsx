@@ -104,6 +104,7 @@ export function TestimonialsSection() {
 
               {/* Muted Stars at bottom-left */}
               <div
+                role="img"
                 className="flex items-center gap-1"
                 aria-label={`${current.rating} out of 5 stars`}
               >

@@ -82,7 +82,7 @@ export function HeroSection() {
             </span>
             <div className="relative h-[21px] w-full overflow-hidden 2xl:h-[23px]">
               <span
-                className={`absolute inset-0 flex items-center truncate text-[11.5px] font-light leading-none text-[#7d7d7d] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-[12px] 2xl:text-[13px] ${showingPrompt
+                className={`absolute inset-0 flex items-center truncate text-[11.5px] font-light leading-none text-[var(--text-muted)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-[12px] 2xl:text-[13px] ${showingPrompt
                   ? "-translate-y-full opacity-0"
                   : "translate-y-0 opacity-100"
                   }`}
@@ -90,7 +90,7 @@ export function HeroSection() {
                 {PROFILE.tagline}
               </span>
               <span
-                className={`absolute inset-0 flex items-center truncate text-[11.5px] font-light leading-none text-[#7d7d7d] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-[12px] 2xl:text-[13px] ${showingPrompt
+                className={`absolute inset-0 flex items-center truncate text-[11.5px] font-light leading-none text-[var(--text-muted)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-[12px] 2xl:text-[13px] ${showingPrompt
                   ? "translate-y-0 opacity-100"
                   : "translate-y-full opacity-0"
                   }`}
