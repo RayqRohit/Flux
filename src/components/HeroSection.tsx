@@ -52,7 +52,7 @@ export function HeroSection() {
           onClick={() => setIsBioOpen(true)}
           onMouseEnter={() => setIsBioHovered(true)}
           onMouseLeave={() => setIsBioHovered(false)}
-          className="group flex cursor-pointer items-center gap-3 text-left focus:outline-none"
+          className="group flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left focus:outline-none"
         >
           <div className="relative h-[45px] w-[45px] shrink-0 2xl:h-[52px] 2xl:w-[52px]">
             <div className="h-full w-full overflow-hidden rounded-full bg-[var(--bg-card)]">
@@ -76,13 +76,13 @@ export function HeroSection() {
               ✌️
             </span>
           </div>
-          <div className="flex h-[41px] flex-col justify-center 2xl:h-[48px]">
-            <span className="text-[16px] font-normal leading-[1.2] text-[var(--text-primary)] 2xl:text-[18px]">
+          <div className="flex h-[41px] min-w-0 flex-1 flex-col justify-center 2xl:h-[48px]">
+            <span className="truncate text-[16px] font-normal leading-[1.2] text-[var(--text-primary)] 2xl:text-[18px]">
               {PROFILE.name}
             </span>
-            <div className="relative h-[21px] min-w-[158px] overflow-hidden 2xl:h-[23px] 2xl:min-w-[180px]">
+            <div className="relative h-[21px] w-full overflow-hidden 2xl:h-[23px]">
               <span
-                className={`block text-[12px] font-light leading-[1.8] text-[#7d7d7d] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] 2xl:text-[13px] ${showingPrompt
+                className={`absolute inset-0 flex items-center truncate text-[11.5px] font-light leading-none text-[#7d7d7d] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-[12px] 2xl:text-[13px] ${showingPrompt
                   ? "-translate-y-full opacity-0"
                   : "translate-y-0 opacity-100"
                   }`}
@@ -90,9 +90,9 @@ export function HeroSection() {
                 {PROFILE.tagline}
               </span>
               <span
-                className={`block text-[12px] font-light leading-[1.8] text-[#7d7d7d] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] 2xl:text-[13px] ${showingPrompt
-                  ? "-translate-y-full opacity-100"
-                  : "translate-y-0 opacity-0"
+                className={`absolute inset-0 flex items-center truncate text-[11.5px] font-light leading-none text-[#7d7d7d] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:text-[12px] 2xl:text-[13px] ${showingPrompt
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-full opacity-0"
                   }`}
               >
                 {PROFILE.bioPrompt}
@@ -101,7 +101,7 @@ export function HeroSection() {
           </div>
         </button>
 
-        <div className="flex items-center gap-[10px]">
+        <div className="flex shrink-0 items-center gap-[10px]">
           <div className="hidden items-center gap-[10px] text-[13px] font-normal leading-[1.8] text-[var(--text-body)] sm:flex 2xl:text-[14.5px]">
             <span className="inline-flex h-[7px] w-[7px] rounded-full bg-[#09b858]" />
             <span className="whitespace-nowrap">{PROFILE.availability}</span>

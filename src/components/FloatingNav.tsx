@@ -111,6 +111,15 @@ const NAV_ITEMS = [
   { id: "stack", label: "Stack", Icon: StackIcon },
 ];
 
+const SECTION_TITLES: Record<string, string> = {
+  home: "Marcus Vance | AI & SaaS",
+  ventures: "Ventures | Marcus Vance",
+  services: "Services | Marcus Vance",
+  products: "Products | Marcus Vance",
+  testimonials: "Clients | Marcus Vance",
+  stack: "Tech Stack | Marcus Vance",
+};
+
 export function FloatingNav() {
   const [activeId, setActiveId] = useState("home");
   const [isDark, setIsDark] = useState(false);
@@ -159,6 +168,10 @@ export function FloatingNav() {
     sections.forEach((sec) => observer.observe(sec));
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    document.title = SECTION_TITLES[activeId] ?? "Marcus Vance | AI & SaaS";
+  }, [activeId]);
 
   const toggleTheme = () => {
     const next = !isDark;

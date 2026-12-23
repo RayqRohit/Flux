@@ -15,7 +15,7 @@ export default function Home() {
       <OverlayScrollbar />
       <KeyboardEmailHandler />
 
-      <div className="mx-auto flex w-full max-w-[660px] flex-col gap-[76px] px-5 sm:px-0 2xl:max-w-[820px] 2xl:gap-[96px] min-[1920px]:max-w-[880px]">
+      <div className="mx-auto flex w-full max-w-[660px] flex-col gap-[76px] px-3.5 sm:px-0 2xl:max-w-[820px] 2xl:gap-[96px] min-[1920px]:max-w-[880px]">
         <HeroSection />
         <VenturesSection />
         <ServicesSection />
