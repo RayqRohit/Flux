@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Check, X, ArrowUpRight, Plus } from "lucide-react";
 import { PROFILE, SERVICES, type ServiceItem } from "@/data/portfolio";
 import { SectionHeading } from "./SectionHeading";
+import { RollingText } from "./RollingText";
 
 function ServicesIcon() {
   return (
@@ -53,15 +54,24 @@ export function ServicesSection() {
 
   useEffect(() => {
     if (!selectedService) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelectedService(null);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [selectedService]);
 
   return (
-    <section id="services" className="flex flex-col gap-[25px] pt-4">
+    <section id="services" className="flex flex-col gap-[25px]">
       <SectionHeading
         icon={<ServicesIcon />}
         title="Services I offer"
@@ -78,10 +88,14 @@ export function ServicesSection() {
             <button
               type="button"
               onClick={() => setSelectedService(service)}
-              className="absolute right-[14px] top-[14px] inline-flex items-center gap-1 rounded-[6px] bg-[var(--bg-card-hover)] px-3 py-1.5 text-[12px] font-medium text-[var(--text-body)] transition-colors hover:text-[var(--text-primary)]"
+              className="group/btn absolute right-[14px] top-[14px] inline-flex cursor-pointer items-center rounded-[6px] bg-[var(--bg-card-hover)] px-3 py-1.5 text-[12px] font-medium text-[var(--text-body)] transition-colors hover:text-[var(--text-primary)]"
             >
-              <Plus className="h-3.5 w-3.5" strokeWidth={2} />
-              More Info
+              <RollingText>
+                <span className="inline-flex items-center gap-1">
+                  <Plus className="h-3.5 w-3.5" strokeWidth={2} />
+                  More Info
+                </span>
+              </RollingText>
             </button>
 
             {/* Framer Logo Mark */}
@@ -109,17 +123,17 @@ export function ServicesSection() {
             <div className="flex flex-wrap items-center gap-[10px] pt-0.5">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex h-[38px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-4.5 text-[14px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
+                className="group/btn inline-flex h-[38px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-4.5 text-[14px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
               >
-                Get Started
+                <RollingText>Get Started</RollingText>
               </a>
               <a
                 href={service.ctaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-[38px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-transparent px-4.5 text-[14px] font-normal text-[var(--text-body)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                className="group/btn inline-flex h-[38px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-transparent px-4.5 text-[14px] font-normal text-[var(--text-body)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
               >
-                Book a Call
+                <RollingText>Book a Call</RollingText>
               </a>
             </div>
           </div>
@@ -182,10 +196,14 @@ export function ServicesSection() {
                   href={selectedService.ctaHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-[7px] bg-[var(--cta-bg)] px-4 py-2 text-[13px] font-medium text-[var(--cta-text)] transition-opacity hover:opacity-85"
+                  className="group/btn inline-flex items-center rounded-[7px] bg-[var(--cta-bg)] px-4 py-2 text-[13px] font-medium text-[var(--cta-text)] transition-opacity hover:opacity-90"
                 >
-                  Book a Call
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <RollingText>
+                    <span className="inline-flex items-center gap-1.5">
+                      Book a Call
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </RollingText>
                 </a>
               </div>
             </motion.div>

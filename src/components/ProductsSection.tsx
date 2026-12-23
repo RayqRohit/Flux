@@ -81,7 +81,7 @@ export function ProductsSection() {
   };
 
   return (
-    <section id="products" className="flex flex-col gap-[25px] pt-6">
+    <section id="products" className="flex flex-col gap-[25px]">
       <SectionHeading
         icon={<ShoppingBagIcon />}
         title="My Popular Products"

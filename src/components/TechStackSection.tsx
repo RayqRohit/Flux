@@ -4,7 +4,7 @@ import { SectionHeading } from "./SectionHeading";
 
 export function TechStackSection() {
   return (
-    <section id="stack" className="flex flex-col gap-[25px] pt-6">
+    <section id="stack" className="flex flex-col gap-[25px]">
       <SectionHeading
         icon={<Layers className="h-[20px] w-[20px]" strokeWidth={1.6} />}
         title="Tech Stack"

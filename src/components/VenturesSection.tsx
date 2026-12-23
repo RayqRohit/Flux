@@ -34,7 +34,7 @@ export function VenturesSection() {
   ];
 
   return (
-    <section id="ventures" className="flex flex-col gap-[25px] py-8">
+    <section id="ventures" className="flex flex-col gap-[25px]">
       <SectionHeading
         icon={<LightbulbIcon />}
         title="Ventures"

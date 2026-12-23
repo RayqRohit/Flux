@@ -12,8 +12,9 @@ const SLOT_OFFSETS = [-2, -1, 0, 1, 2];
 const wrapMod = (n: number, m: number) => ((n % m) + m) % m;
 
 function getSlideWidth(vw: number) {
-  const totalWidth = vw >= 1024 ? 1855 : vw >= 640 ? 1610 : 905;
-  return totalWidth / 3 - (GAP * 2) / 3;
+  if (vw >= 1024) return 660;
+  if (vw >= 640) return 540;
+  return Math.max(290, vw - 48);
 }
 
 export function LatestWorkSlideshow() {
@@ -25,8 +26,8 @@ export function LatestWorkSlideshow() {
   const stateRef = useRef({
     position: 0, // continuous slide index
     target: 0, // snapped target slide index
-    slideWidth: 605,
-    step: 605 + GAP,
+    slideWidth: 660,
+    step: 660 + GAP,
     isDragging: false,
     isPaused: false,
     dragStartX: 0,
@@ -179,7 +180,7 @@ export function LatestWorkSlideshow() {
         isDragging ? "cursor-grabbing" : "cursor-grab"
       }`}
     >
-      <div className="relative h-[213px] w-full sm:h-[370px] lg:h-[445px]">
+      <div className="relative h-[225px] w-full sm:h-[385px] lg:h-[475px]">
         {SLOT_OFFSETS.map((offset, i) => {
           const initialSlide = SLIDES[wrapMod(offset, COUNT)];
           return (
@@ -190,8 +191,8 @@ export function LatestWorkSlideshow() {
               }}
               className="absolute left-1/2 top-0 h-full overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-card)] will-change-transform"
               style={{
-                width: "605px",
-                transform: `translate3d(${offset * (605 + GAP) - 605 / 2}px, 0, 0)`,
+                width: "660px",
+                transform: `translate3d(${offset * (660 + GAP) - 660 / 2}px, 0, 0)`,
               }}
             >
               <img

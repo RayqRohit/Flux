@@ -39,7 +39,7 @@ export function TestimonialsSection() {
   };
 
   return (
-    <section id="testimonials" className="flex flex-col gap-[28px] pt-6">
+    <section id="testimonials" className="flex flex-col gap-[25px]">
       <SectionHeading
         icon={<Heart className="h-[20px] w-[20px]" strokeWidth={1.6} />}
         title="Happy Clients"

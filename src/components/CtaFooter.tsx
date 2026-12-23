@@ -1,5 +1,6 @@
 import { CTA_DATA, PROFILE } from "@/data/portfolio";
 import { SocialIcons } from "./SocialIcons";
+import { RollingText } from "./RollingText";
 
 function HandWaveIcon() {
   return (
@@ -28,7 +29,7 @@ function HandWaveIcon() {
 
 export function CtaFooter() {
   return (
-    <div className="flex flex-col gap-7 pb-28 pt-2">
+    <div className="flex flex-col gap-7 pb-28">
       {/* CTA Card */}
       <section className="relative overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-card)]">
         <div className="grid grid-cols-1 items-stretch sm:grid-cols-[1.22fr_1fr]">
@@ -47,9 +48,9 @@ export function CtaFooter() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex h-[40px] items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-5 text-[14px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
+                className="group/btn inline-flex h-[40px] items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-5 text-[14px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
               >
-                {CTA_DATA.buttonLabel}
+                <RollingText>{CTA_DATA.buttonLabel}</RollingText>
               </a>
               <span className="inline-flex items-center gap-2 text-[13.5px] font-normal text-[var(--text-body)] opacity-85">
                 Or Press

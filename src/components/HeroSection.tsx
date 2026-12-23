@@ -8,6 +8,7 @@ import { SocialIcons } from "./SocialIcons";
 import { Divider } from "./Divider";
 import { SectionHeading } from "./SectionHeading";
 import { LatestWorkSlideshow } from "./LatestWorkSlideshow";
+import { RollingText } from "./RollingText";
 
 export function HeroSection() {
   const [isBioHovered, setIsBioHovered] = useState(false);
@@ -15,11 +16,20 @@ export function HeroSection() {
 
   useEffect(() => {
     if (!isBioOpen) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsBioOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [isBioOpen]);
 
   return (
@@ -31,7 +41,7 @@ export function HeroSection() {
           onClick={() => setIsBioOpen(true)}
           onMouseEnter={() => setIsBioHovered(true)}
           onMouseLeave={() => setIsBioHovered(false)}
-          className="group flex items-center gap-3 text-left focus:outline-none"
+          className="group flex cursor-pointer items-center gap-3 text-left focus:outline-none"
         >
           <div className="relative h-[45px] w-[45px] shrink-0">
             <div className="h-full w-full overflow-hidden rounded-full bg-[var(--bg-card)]">
@@ -123,10 +133,14 @@ export function HeroSection() {
           </div>
           <a
             href={`mailto:${PROFILE.email}`}
-            className="inline-flex items-center gap-2 rounded-[7px] bg-[var(--cta-bg)] px-3.5 py-2 text-[13px] font-medium text-[var(--cta-text)] transition-opacity hover:opacity-85 sm:hidden"
+            className="group/btn inline-flex items-center rounded-[7px] bg-[var(--cta-bg)] px-3.5 py-2 text-[13px] font-medium text-[var(--cta-text)] transition-opacity hover:opacity-90 sm:hidden"
           >
-            <Mail className="h-3.5 w-3.5" strokeWidth={2} />
-            Get In Touch
+            <RollingText>
+              <span className="inline-flex items-center gap-2">
+                <Mail className="h-3.5 w-3.5" strokeWidth={2} />
+                Get In Touch
+              </span>
+            </RollingText>
           </a>
         </div>
       </div>
@@ -134,7 +148,7 @@ export function HeroSection() {
       <Divider />
 
       {/* Latest Work Heading (inside 600px column) */}
-      <div className="flex flex-col gap-10 pb-5">
+      <div className="flex flex-col gap-8">
         <SectionHeading
           icon={<Briefcase className="h-[19px] w-[19px]" strokeWidth={1.6} />}
           title="Latest Work"
@@ -166,7 +180,7 @@ export function HeroSection() {
                 type="button"
                 onClick={() => setIsBioOpen(false)}
                 aria-label="Close bio"
-                className="absolute right-4 top-4 flex h-7 w-7 items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-subtle)] transition-colors hover:text-[var(--text-primary)]"
+                className="absolute right-4 top-4 flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-subtle)] transition-colors hover:text-[var(--text-primary)]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
