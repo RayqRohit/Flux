@@ -187,7 +187,7 @@ export function LatestWorkSlideshow() {
         isDragging ? "cursor-grabbing" : "cursor-grab"
       }`}
     >
-      <div className="relative h-[200px] w-full sm:h-[385px] lg:h-[475px] 2xl:h-[580px] min-[1920px]:h-[620px]">
+      <div className="relative h-[54vw] w-full sm:h-[405px] lg:h-[495px] 2xl:h-[615px] min-[1920px]:h-[660px]">
         {SLOT_OFFSETS.map((offset, i) => {
           const initialSlide = SLIDES[wrapMod(offset, COUNT)];
           return (
@@ -209,7 +209,7 @@ export function LatestWorkSlideshow() {
                 src={initialSlide.src}
                 alt={initialSlide.alt}
                 draggable={false}
-                className="pointer-events-none h-full w-full select-none object-cover object-center"
+                className="pointer-events-none h-full w-full select-none object-contain"
               />
             </div>
           );

@@ -38,7 +38,7 @@ export function VenturesSection() {
       <SectionHeading
         icon={<LightbulbIcon />}
         title="Ventures"
-        description="Projects I'm currently building."
+        description="AI products & systems I'm currently building."
       />
 
       <a

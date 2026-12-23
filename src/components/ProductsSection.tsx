@@ -198,7 +198,7 @@ export function ProductsSection() {
       <SectionHeading
         icon={<ShoppingBagIcon />}
         title="My Popular Products"
-        description="Some of my Most Popular Products in the community."
+        description="Ready-to-deploy AI blueprints & SaaS starter kits."
       />
 
       <div className="flex flex-col gap-5">

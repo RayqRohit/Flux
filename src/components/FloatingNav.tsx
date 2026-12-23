@@ -211,7 +211,7 @@ export function FloatingNav() {
               <span className="scale-[0.86] sm:scale-100 2xl:scale-[1.18] min-[1920px]:scale-[1.25]">
                 <Icon />
               </span>
-              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-primary)] opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+              <span className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-[12.5px] font-medium text-[var(--text-primary)] opacity-0 shadow-sm transition-opacity group-hover:opacity-100 2xl:text-[13.5px]">
                 {label}
               </span>
             </a>
@@ -219,13 +219,13 @@ export function FloatingNav() {
         })}
       </div>
 
-      {/* Right pill: Get Flux Cursor Icon */}
+      {/* Right pill: Book a Call Cursor Icon */}
       <a
         href={PROFILE.getFluxUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Get Flux Template"
-        title="Get Flux"
+        aria-label="Book a Discovery Call"
+        title="Book a Call"
         className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-glass)] text-[var(--text-body)] opacity-85 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl transition-all hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] hover:opacity-100 sm:h-[48px] sm:w-[48px] sm:rounded-[13px] 2xl:h-[58px] 2xl:w-[58px] 2xl:rounded-[15px] min-[1920px]:h-[62px] min-[1920px]:w-[62px]"
       >
         <span className="scale-[0.86] sm:scale-100 2xl:scale-[1.18] min-[1920px]:scale-[1.25]">

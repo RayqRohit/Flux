@@ -31,7 +31,7 @@ export function CtaFooter() {
   return (
     <div className="flex flex-col gap-7 pb-28">
       {/* CTA Card */}
-      <section className="relative overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-card)]">
+      <section className="group relative overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-card)]">
         <div className="grid grid-cols-1 items-stretch sm:grid-cols-[1.22fr_1fr]">
           <div className="flex flex-col justify-center gap-3 p-[28px] sm:py-[36px] sm:pl-[30px] sm:pr-4">
             <div className="pb-1">
@@ -61,11 +61,11 @@ export function CtaFooter() {
             </div>
           </div>
 
-          <div className="relative hidden min-h-[250px] sm:block">
+          <div className="relative hidden min-h-[260px] sm:block">
             <img
               src={CTA_DATA.previewImage}
               alt="Portfolio Preview"
-              className="absolute bottom-0 right-0 h-[84%] w-[96%] rounded-tl-[10px] border-l border-t border-[var(--border-subtle)] object-cover object-left-top"
+              className="absolute bottom-[-8px] left-0 h-[84%] w-[122%] max-w-none rounded-tl-[10px] border-l border-t border-[var(--border-strong)] object-cover object-left-top shadow-[-12px_-8px_32px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out group-hover:-translate-x-10 group-hover:-translate-y-2"
             />
           </div>
           <div className="pl-5 sm:hidden">
@@ -81,23 +81,16 @@ export function CtaFooter() {
       {/* Footer */}
       <footer className="flex flex-col items-center justify-between gap-4 pt-1 text-center sm:flex-row sm:items-center sm:text-left">
         <p className="text-[12.5px] leading-[1.6] text-[var(--text-muted)]">
-          © 2026 Flux — Designed by{" "}
+          © 2026{" "}
+          <span className="text-[var(--text-primary)]">{PROFILE.name}</span> —
+          AI Automation &amp; SaaS • Built with{" "}
           <a
-            href={PROFILE.social.twitter}
+            href="https://nextjs.org/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[var(--text-primary)] underline-offset-4 hover:underline"
           >
-            Samar Jamil
-          </a>{" "}
-          • Made in{" "}
-          <a
-            href="https://framer.com/?via=samar_jamil7"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--text-primary)] underline-offset-4 hover:underline"
-          >
-            Framer
+            Next.js
           </a>
         </p>
 

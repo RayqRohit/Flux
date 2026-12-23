@@ -155,7 +155,7 @@ export function HeroSection() {
         <SectionHeading
           icon={<Briefcase className="h-[19px] w-[19px]" strokeWidth={1.6} />}
           title="Latest Work"
-          description="Some of the recent websites I've worked on."
+          description="Some of the AI systems & SaaS products I've shipped."
         />
 
         <LatestWorkSlideshow />

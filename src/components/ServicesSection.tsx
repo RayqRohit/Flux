@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, X, ArrowUpRight, Plus } from "lucide-react";
+import { Check, X, ArrowUpRight, Plus, Sparkles, Workflow } from "lucide-react";
 import { PROFILE, SERVICES, type ServiceItem } from "@/data/portfolio";
 import { SectionHeading } from "./SectionHeading";
 import { RollingText } from "./RollingText";
@@ -26,24 +26,22 @@ function ServicesIcon() {
   );
 }
 
-function FramerMark() {
+function ServiceIcon({ id }: { id: string }) {
+  if (id === "ai-workflow-audit") {
+    return (
+      <Workflow
+        className="h-[24px] w-[24px] text-[var(--text-primary)] 2xl:h-[26px] 2xl:w-[26px]"
+        strokeWidth={1.6}
+        aria-hidden="true"
+      />
+    );
+  }
   return (
-    <svg
-      width="26"
-      height="26"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <Sparkles
+      className="h-[24px] w-[24px] text-[var(--text-primary)] 2xl:h-[26px] 2xl:w-[26px]"
+      strokeWidth={1.6}
       aria-hidden="true"
-      className="text-[var(--text-primary)]"
-    >
-      <path d="M5 3h14v6h-7L5 3Z" />
-      <path d="M5 9h7l7 6H5V9Z" />
-      <path d="M5 15h7v6l-7-6Z" />
-    </svg>
+    />
   );
 }
 
@@ -75,7 +73,7 @@ export function ServicesSection() {
       <SectionHeading
         icon={<ServicesIcon />}
         title="Services I offer"
-        description="Let's work together on your next amazing website."
+        description="Let's automate your operations or build your next AI product."
       />
 
       <div className="flex flex-col gap-[20px]">
@@ -98,9 +96,9 @@ export function ServicesSection() {
               </RollingText>
             </button>
 
-            {/* Framer Logo Mark */}
+            {/* Service Icon */}
             <div className="pt-0.5">
-              <FramerMark />
+              <ServiceIcon id={service.id} />
             </div>
 
             {/* Title + Price inline + Description */}

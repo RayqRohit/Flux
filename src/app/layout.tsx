@@ -17,9 +17,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Flux - Minimal Personal Portfolio Template for Framer",
+  title: "Marcus Vance — AI Automation & SaaS Consultant",
   description:
-    "Flux is an elegant and sleek template designed for Framer, enabling effortless creation of Personal & Portfolio websites for Free.",
+    "Automating workflows with AI and building scalable SaaS products that help modern teams move 10x faster.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

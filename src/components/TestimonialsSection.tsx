@@ -55,7 +55,7 @@ export function TestimonialsSection() {
       <SectionHeading
         icon={<Heart className="h-[20px] w-[20px]" strokeWidth={1.6} />}
         title="Happy Clients"
-        description="Beautiful words from clients I've worked with."
+        description="Words from founders & teams I've helped scale."
       />
 
       <div className="flex flex-col gap-6">
