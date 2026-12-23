@@ -61,6 +61,10 @@ export function VenturesSection() {
                 <img
                   src={src}
                   alt=""
+                  width={1600}
+                  height={1200}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -75,6 +79,10 @@ export function VenturesSection() {
                 <img
                   src={src}
                   alt=""
+                  width={1600}
+                  height={1200}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
@@ -89,6 +97,10 @@ export function VenturesSection() {
               <img
                 src={VENTURE.logo}
                 alt={VENTURE.name}
+                width={256}
+                height={256}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>

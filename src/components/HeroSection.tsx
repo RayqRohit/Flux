@@ -59,6 +59,10 @@ export function HeroSection() {
               <img
                 src={PROFILE.avatar}
                 alt={PROFILE.name}
+                width={512}
+                height={512}
+                fetchPriority="high"
+                decoding="async"
                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>
@@ -192,6 +196,10 @@ export function HeroSection() {
                 <img
                   src={PROFILE.avatar}
                   alt={PROFILE.name}
+                  width={512}
+                  height={512}
+                  loading="lazy"
+                  decoding="async"
                   className="h-12 w-12 rounded-full border border-[var(--border-subtle)] object-cover"
                 />
                 <div>

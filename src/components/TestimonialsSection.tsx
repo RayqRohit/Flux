@@ -77,6 +77,10 @@ export function TestimonialsSection() {
                     <img
                       src={current.avatar}
                       alt={current.name}
+                      width={512}
+                      height={512}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   </div>
@@ -142,6 +146,10 @@ export function TestimonialsSection() {
                   <img
                     src={item.avatar}
                     alt={item.name}
+                    width={512}
+                    height={512}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </button>

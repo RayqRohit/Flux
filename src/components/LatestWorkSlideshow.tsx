@@ -208,6 +208,9 @@ export function LatestWorkSlideshow() {
                 }}
                 src={initialSlide.src}
                 alt={initialSlide.alt}
+                width={1600}
+                height={1200}
+                decoding="async"
                 draggable={false}
                 className="pointer-events-none h-full w-full select-none object-contain"
               />

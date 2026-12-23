@@ -237,6 +237,10 @@ export function ProductsSection() {
                     }}
                     src={initialProduct.image}
                     alt={initialProduct.title}
+                    width={1000}
+                    height={1251}
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                     className="pointer-events-none h-full w-full select-none object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />

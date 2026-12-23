@@ -87,6 +87,10 @@ export function CtaFooter() {
             <img
               src={CTA_DATA.previewImage}
               alt="Portfolio Preview"
+              width={1600}
+              height={1200}
+              loading="lazy"
+              decoding="async"
               className="absolute bottom-[-8px] left-0 h-[84%] w-[122%] max-w-none rounded-tl-[10px] border-l border-t border-[var(--border-strong)] object-cover object-left-top shadow-[-12px_-8px_32px_rgba(0,0,0,0.45)] transition-transform duration-500 ease-out group-hover:-translate-x-10 group-hover:-translate-y-2"
             />
           </div>
@@ -94,6 +98,10 @@ export function CtaFooter() {
             <img
               src={CTA_DATA.previewImage}
               alt="Portfolio Preview"
+              width={1600}
+              height={1200}
+              loading="lazy"
+              decoding="async"
               className="aspect-[16/10] w-full rounded-tl-[10px] border-l border-t border-[var(--border-subtle)] object-cover object-left-top"
             />
           </div>
