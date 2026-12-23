@@ -6,7 +6,7 @@ import { Briefcase, X } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { SocialIcons } from "./SocialIcons";
 import { Divider } from "./Divider";
-import { SectionHeading } from "./SectionHeading"; 
+import { SectionHeading } from "./SectionHeading";
 import { LatestWorkSlideshow } from "./LatestWorkSlideshow";
 import { RollingText } from "./RollingText";
 
