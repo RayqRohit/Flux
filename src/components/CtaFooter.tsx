@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { CTA_DATA, PROFILE } from "@/data/portfolio";
 import { SocialIcons } from "./SocialIcons";
 import { RollingText } from "./RollingText";
@@ -14,6 +14,22 @@ function formatVadodaraTime() {
   })
     .format(new Date())
     .toLowerCase();
+}
+
+let cachedTime = "";
+function subscribeTime(callback: () => void) {
+  cachedTime = formatVadodaraTime();
+  const id = setInterval(() => {
+    cachedTime = formatVadodaraTime();
+    callback();
+  }, 15_000);
+  return () => clearInterval(id);
+}
+function getTimeSnapshot() {
+  return cachedTime || (cachedTime = formatVadodaraTime());
+}
+function getServerTimeSnapshot() {
+  return "";
 }
 
 function HandWaveIcon() {
@@ -42,13 +58,11 @@ function HandWaveIcon() {
 }
 
 export function CtaFooter() {
-  const [localTime, setLocalTime] = useState<string>("");
-
-  useEffect(() => {
-    setLocalTime(formatVadodaraTime());
-    const id = setInterval(() => setLocalTime(formatVadodaraTime()), 15_000);
-    return () => clearInterval(id);
-  }, []);
+  const localTime = useSyncExternalStore(
+    subscribeTime,
+    getTimeSnapshot,
+    getServerTimeSnapshot
+  );
 
   return (
     <div className="flex flex-col gap-7 pb-28">

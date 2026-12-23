@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, X, ArrowUpRight, Plus, Sparkles, Workflow } from "lucide-react";
 import { PROFILE, SERVICES, type ServiceItem } from "@/data/portfolio";
+import { useModalLock } from "@/hooks/useModalLock";
 import { SectionHeading } from "./SectionHeading";
 import { RollingText } from "./RollingText";
 
@@ -50,23 +51,8 @@ export function ServicesSection() {
     null
   );
 
-  useEffect(() => {
-    if (!selectedService) return;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    const prevBodyOverflow = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedService(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      document.body.style.overflow = prevBodyOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [selectedService]);
+  const closeService = useCallback(() => setSelectedService(null), []);
+  useModalLock(Boolean(selectedService), closeService);
 
   return (
     <section id="services" className="flex flex-col gap-[25px]">
@@ -142,6 +128,7 @@ export function ServicesSection() {
       <AnimatePresence>
         {selectedService && (
           <motion.div
+            data-lenis-prevent
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

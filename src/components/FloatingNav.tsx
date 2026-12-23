@@ -1,7 +1,22 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { PROFILE } from "@/data/portfolio";
+
+const THEME_EVENT = "flux-theme-change";
+
+function subscribeTheme(callback: () => void) {
+  window.addEventListener(THEME_EVENT, callback);
+  return () => window.removeEventListener(THEME_EVENT, callback);
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
 
 const SVG_PROPS = {
   width: 22,
@@ -122,7 +137,11 @@ const SECTION_TITLES: Record<string, string> = {
 
 export function FloatingNav() {
   const [activeId, setActiveId] = useState("home");
-  const [isDark, setIsDark] = useState(false);
+  const isDark = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot
+  );
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -132,18 +151,6 @@ export function FloatingNav() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const prefersDark = window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    ).matches;
-    const stored = window.localStorage.getItem("flux-theme");
-    const shouldBeDark = stored ? stored === "dark" : prefersDark;
-    setIsDark(shouldBeDark);
-    root.classList.toggle("dark", shouldBeDark);
-    root.classList.toggle("light", !shouldBeDark);
   }, []);
 
   useEffect(() => {
@@ -175,11 +182,11 @@ export function FloatingNav() {
 
   const toggleTheme = () => {
     const next = !isDark;
-    setIsDark(next);
     const root = document.documentElement;
     root.classList.toggle("dark", next);
     root.classList.toggle("light", !next);
     window.localStorage.setItem("flux-theme", next ? "dark" : "light");
+    window.dispatchEvent(new Event(THEME_EVENT));
   };
 
   return (

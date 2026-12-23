@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Briefcase, X } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import { useModalLock } from "@/hooks/useModalLock";
 import { SocialIcons } from "./SocialIcons";
 import { Divider } from "./Divider";
 import { SectionHeading } from "./SectionHeading";
@@ -24,24 +25,8 @@ export function HeroSection() {
   }, []);
 
   const showingPrompt = isBioHovered || showBioPrompt;
-
-  useEffect(() => {
-    if (!isBioOpen) return;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    const prevBodyOverflow = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsBioOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      document.body.style.overflow = prevBodyOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [isBioOpen]);
+  const closeBio = useCallback(() => setIsBioOpen(false), []);
+  useModalLock(isBioOpen, closeBio);
 
   return (
     <section id="home" className="flex flex-col gap-[55px] pt-12 sm:pt-[58px] 2xl:pt-[76px]">
@@ -169,6 +154,7 @@ export function HeroSection() {
       <AnimatePresence>
         {isBioOpen && (
           <motion.div
+            data-lenis-prevent
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

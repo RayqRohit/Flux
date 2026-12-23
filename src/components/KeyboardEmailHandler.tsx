@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Mail } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 
 export function KeyboardEmailHandler() {
   const [showToast, setShowToast] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -28,14 +29,18 @@ export function KeyboardEmailHandler() {
       }
 
       setShowToast(true);
-      navigator.clipboard?.writeText(PROFILE.email).catch(() => { });
+      navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
       window.location.href = `mailto:${PROFILE.email}`;
 
-      setTimeout(() => setShowToast(false), 2600);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setShowToast(false), 2600);
     };
 
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
   }, []);
 
   return (
