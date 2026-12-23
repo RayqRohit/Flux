@@ -260,7 +260,7 @@ export function ProductsSection() {
                 type="button"
                 aria-label={`Show product ${idx + 1}`}
                 onClick={() => goToDot(idx)}
-                className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-full"
+                className="flex h-6 w-[15px] cursor-pointer items-center justify-center rounded-full"
               >
                 <span
                   className={`h-[7px] w-[7px] rounded-full transition-all duration-200 ${
