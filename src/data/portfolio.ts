@@ -53,6 +53,16 @@ export const PROFILE = {
     "My work focuses on clean visual hierarchy, fast turnaround, thoughtful micro-interactions, and scalable component systems that feel effortless to maintain.",
     "When I'm not pushing pixels in Figma or building templates in Framer, you'll usually find me brewing a cup of tea or exploring new productivity tools.",
   ],
+  experience: [
+    { period: "2022 - now", role: "Head of Design at Google" },
+    { period: "2019 - 2022", role: "Head of Design at Microsoft" },
+    { period: "2016 - 2019", role: "Sr. Web Designer Shopify" },
+    { period: "2014 - 2016", role: "Jr. Web Designer Acme Inc" },
+  ],
+  education: [
+    { period: "2016 - 2019", degree: "Graphic Design from Stanford" },
+    { period: "2009 - 2013", degree: "Web Design from Harvard" },
+  ],
   social: {
     twitter: "https://twitter.com/samar_jamil7",
     linkedin: "https://twitter.com/samar_jamil7",

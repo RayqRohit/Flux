@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Heart, Star } from "lucide-react";
 import { TESTIMONIALS } from "@/data/portfolio";
 import { SectionHeading } from "./SectionHeading";
 
-// Matches avatar centers (pl-[20px] + 22px half-avatar, 44px + 16px gap = 60px pitch)
-const POINTER_POSITIONS = [42, 102, 162, 222];
+// Desktop: pl-[20px] + 22px half-avatar, 44px + 16px gap = 60px pitch
+const POINTER_DESKTOP = [42, 102, 162, 222];
+// Mobile: pl-[10px] + 19px half-avatar, 38px + 10px gap = 48px pitch
+const POINTER_MOBILE = [29, 77, 125, 173];
 
 function QuoteMarkIcon() {
   return (
@@ -26,7 +28,17 @@ function QuoteMarkIcon() {
 
 export function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
   const current = TESTIMONIALS[activeIndex];
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 640);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  const pointerPositions = isMobile ? POINTER_MOBILE : POINTER_DESKTOP;
 
   const handlePrev = () => {
     setActiveIndex(
@@ -82,7 +94,7 @@ export function TestimonialsSection() {
               </div>
 
               {/* Quote */}
-              <p className="min-h-[120px] text-[16px] font-normal leading-[1.82] text-[var(--text-primary)] sm:text-[17.5px]">
+              <p className="min-h-[120px] text-[14.5px] font-normal leading-[1.75] text-[var(--text-primary)] sm:text-[17.5px] sm:leading-[1.82]">
                 {current.quote}
               </p>
 
@@ -104,15 +116,15 @@ export function TestimonialsSection() {
           {/* Animated speech-bubble triangle pointer aligned to active avatar */}
           <motion.div
             aria-hidden="true"
-            animate={{ left: POINTER_POSITIONS[activeIndex] ?? 22 }}
+            animate={{ left: pointerPositions[activeIndex] ?? pointerPositions[0] }}
             transition={{ type: "spring", stiffness: 360, damping: 32 }}
             className="absolute -bottom-[8px] h-[14px] w-[14px] -translate-x-1/2 rotate-45 border-b border-r border-[var(--border-subtle)] bg-[var(--bg-card)]"
           />
         </div>
 
         {/* Outside Below Card: 4 Circular Avatars + Bare Thin Arrows */}
-        <div className="flex items-center justify-between pt-1">
-          <div className="flex items-center gap-[16px] pl-[20px]">
+        <div className="flex items-center justify-between gap-2 pt-1">
+          <div className="flex items-center gap-[10px] pl-[10px] sm:gap-[16px] sm:pl-[20px]">
             {TESTIMONIALS.map((item, idx) => {
               const isActive = idx === activeIndex;
               return (
@@ -121,7 +133,7 @@ export function TestimonialsSection() {
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-label={`View testimonial from ${item.name}`}
-                  className={`relative h-[44px] w-[44px] cursor-pointer overflow-hidden rounded-full transition-all duration-200 ${
+                  className={`relative h-[38px] w-[38px] shrink-0 cursor-pointer overflow-hidden rounded-full transition-all duration-200 sm:h-[44px] sm:w-[44px] ${
                     isActive
                       ? "scale-100 opacity-100"
                       : "scale-95 opacity-40 hover:opacity-75"
@@ -137,14 +149,14 @@ export function TestimonialsSection() {
             })}
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-2.5 sm:gap-4">
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous testimonial"
               className="flex cursor-pointer items-center justify-center p-1 text-[var(--text-primary)] opacity-75 transition-opacity hover:opacity-100"
             >
-              <ArrowLeft className="h-[22px] w-[22px]" strokeWidth={1.7} />
+              <ArrowLeft className="h-[19px] w-[19px] sm:h-[22px] sm:w-[22px]" strokeWidth={1.7} />
             </button>
             <button
               type="button"
@@ -152,7 +164,7 @@ export function TestimonialsSection() {
               aria-label="Next testimonial"
               className="flex cursor-pointer items-center justify-center p-1 text-[var(--text-primary)] opacity-75 transition-opacity hover:opacity-100"
             >
-              <ArrowRight className="h-[22px] w-[22px]" strokeWidth={1.7} />
+              <ArrowRight className="h-[19px] w-[19px] sm:h-[22px] sm:w-[22px]" strokeWidth={1.7} />
             </button>
           </div>
         </div>

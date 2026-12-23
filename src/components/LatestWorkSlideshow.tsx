@@ -11,10 +11,14 @@ const SLOT_OFFSETS = [-2, -1, 0, 1, 2];
 
 const wrapMod = (n: number, m: number) => ((n % m) + m) % m;
 
+function getGap(vw: number) {
+  return vw >= 640 ? 20 : 12;
+}
+
 function getSlideWidth(vw: number) {
   if (vw >= 1024) return 660;
   if (vw >= 640) return 540;
-  return Math.max(290, vw - 48);
+  return Math.round(vw * 0.72);
 }
 
 export function LatestWorkSlideshow() {
@@ -73,8 +77,9 @@ export function LatestWorkSlideshow() {
     };
 
     const handleResize = () => {
-      s.slideWidth = getSlideWidth(window.innerWidth);
-      s.step = s.slideWidth + GAP;
+      const vw = window.innerWidth;
+      s.slideWidth = getSlideWidth(vw);
+      s.step = s.slideWidth + getGap(vw);
       applyLayout();
     };
 
@@ -180,7 +185,7 @@ export function LatestWorkSlideshow() {
         isDragging ? "cursor-grabbing" : "cursor-grab"
       }`}
     >
-      <div className="relative h-[225px] w-full sm:h-[385px] lg:h-[475px]">
+      <div className="relative h-[200px] w-full sm:h-[385px] lg:h-[475px]">
         {SLOT_OFFSETS.map((offset, i) => {
           const initialSlide = SLIDES[wrapMod(offset, COUNT)];
           return (

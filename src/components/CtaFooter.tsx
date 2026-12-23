@@ -52,7 +52,7 @@ export function CtaFooter() {
               >
                 <RollingText>{CTA_DATA.buttonLabel}</RollingText>
               </a>
-              <span className="inline-flex items-center gap-2 text-[13.5px] font-normal text-[var(--text-body)] opacity-85">
+              <span className="hidden items-center gap-2 text-[13.5px] font-normal text-[var(--text-body)] opacity-85 sm:inline-flex">
                 Or Press
                 <kbd className="inline-flex h-[26px] min-w-[26px] items-center justify-center rounded-[6px] border border-[var(--bg-surface-border)] bg-[var(--bg-card-hover)] px-1.5 font-sans text-[13px] font-medium leading-none text-[var(--text-primary)]">
                   S
@@ -68,18 +68,18 @@ export function CtaFooter() {
               className="absolute bottom-0 right-0 h-[84%] w-[96%] rounded-tl-[10px] border-l border-t border-[var(--border-subtle)] object-cover object-left-top"
             />
           </div>
-          <div className="px-6 pb-6 sm:hidden">
+          <div className="pl-5 sm:hidden">
             <img
               src={CTA_DATA.previewImage}
               alt="Portfolio Preview"
-              className="aspect-[16/10] w-full rounded-[8px] border border-[var(--border-subtle)] object-cover"
+              className="aspect-[16/10] w-full rounded-tl-[10px] border-l border-t border-[var(--border-subtle)] object-cover object-left-top"
             />
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="flex flex-col items-start justify-between gap-4 pt-1 sm:flex-row sm:items-center">
+      <footer className="flex flex-col items-center justify-between gap-4 pt-1 text-center sm:flex-row sm:items-center sm:text-left">
         <p className="text-[12.5px] leading-[1.6] text-[var(--text-muted)]">
           © 2026 Flux — Designed by{" "}
           <a

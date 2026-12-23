@@ -45,12 +45,12 @@ export function VenturesSection() {
         href={VENTURE.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative flex h-[280px] w-full flex-col justify-end overflow-hidden rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)] px-[30px] pb-[34px] transition-colors hover:border-[var(--text-secondary)]"
+        className="group relative flex h-[395px] w-full flex-col justify-end overflow-hidden rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-card)] px-[26px] pb-[28px] transition-colors hover:border-[var(--text-secondary)] sm:h-[280px] sm:px-[30px] sm:pb-[34px]"
       >
         {/* Diagonal tilted background ticker grid — crisp, no dark overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-[65px] -top-[185px] z-[1] flex w-[680px] rotate-[24deg] flex-col gap-[6px] opacity-100 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="pointer-events-none absolute -right-[140px] -top-[145px] z-[1] flex w-[680px] rotate-[16deg] flex-col gap-[6px] opacity-100 transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:-right-[65px] sm:-top-[185px] sm:rotate-[24deg]"
         >
           <div className="animate-marquee flex gap-[6px]" style={{ animationDuration: "36s" }}>
             {row1.map((src, idx) => (
@@ -101,10 +101,10 @@ export function VenturesSection() {
             {VENTURE.description}
           </p>
 
-          {/* Subtle hover-reveal CTA matching reference opacity:0 default */}
-          <div className="grid grid-rows-[0fr] transition-all duration-300 ease-out group-hover:grid-rows-[1fr]">
+          {/* Always visible on mobile, hover-reveal on desktop */}
+          <div className="grid grid-rows-[1fr] transition-all duration-300 ease-out sm:grid-rows-[0fr] sm:group-hover:grid-rows-[1fr]">
             <div className="overflow-hidden">
-              <span className="inline-flex items-center gap-1.5 pt-1 text-[12px] font-normal leading-[1.8] text-[var(--text-primary)] opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span className="inline-flex items-center gap-1.5 pt-1 text-[12px] font-normal leading-[1.8] text-[var(--text-primary)] opacity-100 transition-opacity duration-300 sm:opacity-0 sm:group-hover:opacity-100">
                 {VENTURE.ctaLabel}
                 <ArrowUpRight className="h-3 w-3" />
               </span>

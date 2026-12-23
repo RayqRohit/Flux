@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Briefcase, X, Mail } from "lucide-react";
+import { Briefcase, X } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { SocialIcons } from "./SocialIcons";
 import { Divider } from "./Divider";
@@ -12,7 +12,18 @@ import { RollingText } from "./RollingText";
 
 export function HeroSection() {
   const [isBioHovered, setIsBioHovered] = useState(false);
+  const [showBioPrompt, setShowBioPrompt] = useState(false);
   const [isBioOpen, setIsBioOpen] = useState(false);
+
+  // Automatically alternate tagline and bio prompt smoothly
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setShowBioPrompt((prev) => !prev);
+    }, 1500);
+    return () => clearInterval(timer);
+  }, []);
+
+  const showingPrompt = isBioHovered || showBioPrompt;
 
   useEffect(() => {
     if (!isBioOpen) return;
@@ -35,7 +46,7 @@ export function HeroSection() {
   return (
     <section id="home" className="flex flex-col gap-[55px] pt-12 sm:pt-[58px]">
       {/* Top Row: User Info + Availability & Socials */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-row items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => setIsBioOpen(true)}
@@ -53,11 +64,10 @@ export function HeroSection() {
             </div>
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute -bottom-[2px] -left-[5px] text-[20px] leading-none transition-all duration-200 ${
-                isBioHovered
-                  ? "scale-100 rotate-0 opacity-100"
-                  : "scale-[0.8] -rotate-[32deg] opacity-0"
-              }`}
+              className={`pointer-events-none absolute -bottom-[2px] -left-[5px] text-[20px] leading-none transition-all duration-200 ${isBioHovered
+                ? "scale-100 rotate-0 opacity-100"
+                : "scale-[0.8] -rotate-[32deg] opacity-0"
+                }`}
             >
               ✌️
             </span>
@@ -68,20 +78,18 @@ export function HeroSection() {
             </span>
             <div className="relative h-[21px] min-w-[158px] overflow-hidden">
               <span
-                className={`block text-[12px] font-light leading-[1.8] text-[#7d7d7d] transition-all duration-200 ${
-                  isBioHovered
-                    ? "-translate-y-full opacity-0"
-                    : "translate-y-0 opacity-100"
-                }`}
+                className={`block text-[12px] font-light leading-[1.8] text-[#7d7d7d] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${showingPrompt
+                  ? "-translate-y-full opacity-0"
+                  : "translate-y-0 opacity-100"
+                  }`}
               >
                 {PROFILE.tagline}
               </span>
               <span
-                className={`block text-[12px] font-light leading-[1.8] text-[#7d7d7d] transition-all duration-200 ${
-                  isBioHovered
-                    ? "-translate-y-full opacity-100"
-                    : "translate-y-0 opacity-0"
-                }`}
+                className={`block text-[12px] font-light leading-[1.8] text-[#7d7d7d] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${showingPrompt
+                  ? "-translate-y-full opacity-100"
+                  : "translate-y-0 opacity-0"
+                  }`}
               >
                 {PROFILE.bioPrompt}
               </span>
@@ -90,12 +98,12 @@ export function HeroSection() {
         </button>
 
         <div className="flex items-center gap-[10px]">
-          <div className="flex items-center gap-[10px] text-[13px] font-normal leading-[1.8] text-[var(--text-body)]">
+          <div className="hidden items-center gap-[10px] text-[13px] font-normal leading-[1.8] text-[var(--text-body)] sm:flex">
             <span className="inline-flex h-[7px] w-[7px] rounded-full bg-[#09b858]" />
             <span className="whitespace-nowrap">{PROFILE.availability}</span>
           </div>
           <span
-            className="h-[20px] w-px bg-[var(--border-subtle)]"
+            className="hidden h-[20px] w-px bg-[var(--border-subtle)] sm:block"
             aria-hidden="true"
           />
           <SocialIcons />
@@ -118,9 +126,9 @@ export function HeroSection() {
           </p>
         </div>
 
-        {/* Keyboard Shortcut (desktop clean, mobile includes Get In Touch button) */}
+        {/* Keyboard Shortcut (desktop only) + Get In Touch (mobile only) */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-[7px] text-[13px] font-normal leading-[1.8] text-[var(--text-body)] sm:text-[14px]">
+          <div className="hidden items-center gap-[7px] text-[13px] font-normal leading-[1.8] text-[var(--text-body)] sm:flex sm:text-[14px]">
             <span>Press</span>
             <a
               href={`mailto:${PROFILE.email}`}
@@ -133,14 +141,9 @@ export function HeroSection() {
           </div>
           <a
             href={`mailto:${PROFILE.email}`}
-            className="group/btn inline-flex items-center rounded-[7px] bg-[var(--cta-bg)] px-3.5 py-2 text-[13px] font-medium text-[var(--cta-text)] transition-opacity hover:opacity-90 sm:hidden"
+            className="group/btn inline-flex h-[40px] items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-5 text-[14px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] sm:hidden"
           >
-            <RollingText>
-              <span className="inline-flex items-center gap-2">
-                <Mail className="h-3.5 w-3.5" strokeWidth={2} />
-                Get In Touch
-              </span>
-            </RollingText>
+            <RollingText>Get In Touch</RollingText>
           </a>
         </div>
       </div>
@@ -174,7 +177,7 @@ export function HeroSection() {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.22 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[460px] rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 shadow-2xl"
+              className="no-scrollbar relative max-h-[85vh] w-full max-w-[480px] overflow-y-auto rounded-[12px] border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 shadow-2xl"
             >
               <button
                 type="button"
@@ -210,6 +213,80 @@ export function HeroSection() {
                     {paragraph}
                   </p>
                 ))}
+              </div>
+
+              <Divider className="my-5" />
+
+              {/* Additional Bio Details */}
+              <div className="flex flex-col gap-5">
+                <div className="flex flex-col gap-2.5">
+                  <h4 className="text-[14px] font-semibold text-[var(--text-primary)]">
+                    My Work Experience:
+                  </h4>
+                  <div className="flex flex-col gap-2">
+                    {PROFILE.experience.map((item) => (
+                      <div
+                        key={`${item.period}-${item.role}`}
+                        className="grid grid-cols-[110px_1fr] items-baseline gap-3 text-[13.5px]"
+                      >
+                        <span className="text-[var(--text-muted)]">
+                          {item.period}
+                        </span>
+                        <span className="text-[var(--text-primary)]">
+                          {item.role}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2.5">
+                  <h4 className="text-[14px] font-semibold text-[var(--text-primary)]">
+                    My Education:
+                  </h4>
+                  <div className="flex flex-col gap-2">
+                    {PROFILE.education.map((item) => (
+                      <div
+                        key={`${item.period}-${item.degree}`}
+                        className="grid grid-cols-[110px_1fr] items-baseline gap-3 text-[13.5px]"
+                      >
+                        <span className="text-[var(--text-muted)]">
+                          {item.period}
+                        </span>
+                        <span className="text-[var(--text-primary)]">
+                          {item.degree}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <Divider />
+
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="flex flex-col gap-2">
+                    <h4 className="text-[14px] font-semibold text-[var(--text-primary)]">
+                      Follow Me:
+                    </h4>
+                    <SocialIcons />
+                  </div>
+
+                  <div className="flex flex-col gap-1">
+                    <h4 className="text-[14px] font-semibold text-[var(--text-primary)]">
+                      My Email
+                    </h4>
+                    <a
+                      href={`mailto:${PROFILE.email}`}
+                      className="group/mail relative w-fit pb-[2px] text-[14px] text-[var(--text-body)] transition-colors hover:text-[var(--text-primary)]"
+                    >
+                      {PROFILE.email}
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-0 left-0 h-[1.5px] w-full origin-left scale-x-0 bg-[var(--text-primary)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/mail:scale-x-100"
+                      />
+                    </a>
+                  </div>
+                </div>
               </div>
             </motion.div>
           </motion.div>

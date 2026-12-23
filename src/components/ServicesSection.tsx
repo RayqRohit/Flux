@@ -82,7 +82,7 @@ export function ServicesSection() {
         {SERVICES.map((service) => (
           <div
             key={service.id}
-            className="relative flex flex-col gap-[18px] rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-[22px] py-[24px] transition-colors hover:border-[var(--border-strong)]"
+            className="relative flex flex-col gap-[22px] rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-[24px] py-[28px] transition-colors hover:border-[var(--border-strong)] sm:gap-[18px] sm:px-[22px] sm:py-[24px]"
           >
             {/* Top-right + More Info button */}
             <button
@@ -104,17 +104,17 @@ export function ServicesSection() {
             </div>
 
             {/* Title + Price inline + Description */}
-            <div className="flex flex-col gap-[8px]">
+            <div className="flex flex-col gap-[12px] sm:gap-[8px]">
               <div className="flex flex-wrap items-center gap-[10px]">
-                <h3 className="text-[21px] font-medium leading-[1.3] text-[var(--text-primary)]">
+                <h3 className="text-[18.5px] font-medium leading-[1.3] text-[var(--text-primary)] sm:text-[21px]">
                   {service.title}
                 </h3>
-                <span className="inline-flex items-center rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-2.5 py-0.5 text-[13px] font-normal leading-[1.4] text-[var(--text-body)]">
+                <span className="inline-flex items-center rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-2.5 py-0.5 text-[12.5px] font-normal leading-[1.4] text-[var(--text-body)] sm:text-[13px]">
                   {service.price}
                 </span>
               </div>
 
-              <p className="text-[15px] font-normal leading-[1.7] text-[var(--text-body)]">
+              <p className="text-[14.5px] font-normal leading-[1.7] text-[var(--text-body)] sm:text-[15px]">
                 {service.description}
               </p>
             </div>
@@ -123,7 +123,7 @@ export function ServicesSection() {
             <div className="flex flex-wrap items-center gap-[10px] pt-0.5">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="group/btn inline-flex h-[38px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-4.5 text-[14px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)]"
+                className="group/btn inline-flex h-[37px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-card-hover)] px-4 text-[13.5px] font-normal text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] sm:h-[38px] sm:px-4.5 sm:text-[14px]"
               >
                 <RollingText>Get Started</RollingText>
               </a>
@@ -131,7 +131,7 @@ export function ServicesSection() {
                 href={service.ctaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/btn inline-flex h-[38px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-transparent px-4.5 text-[14px] font-normal text-[var(--text-body)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                className="group/btn inline-flex h-[37px] items-center justify-center rounded-[7px] border border-[var(--border-subtle)] bg-transparent px-4 text-[13.5px] font-normal text-[var(--text-body)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] sm:h-[38px] sm:px-4.5 sm:text-[14px]"
               >
                 <RollingText>Book a Call</RollingText>
               </a>
