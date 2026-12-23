@@ -1,34 +1,17 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight, Briefcase, X, Mail } from "lucide-react";
-import { PROFILE, LATEST_WORK_SLIDES } from "@/data/portfolio";
+import { Briefcase, X, Mail } from "lucide-react";
+import { PROFILE } from "@/data/portfolio";
 import { SocialIcons } from "./SocialIcons";
 import { Divider } from "./Divider";
 import { SectionHeading } from "./SectionHeading";
+import { LatestWorkSlideshow } from "./LatestWorkSlideshow";
 
 export function HeroSection() {
   const [isBioHovered, setIsBioHovered] = useState(false);
   const [isBioOpen, setIsBioOpen] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-  const nextSlide = useCallback(() => {
-    setCurrentSlide((prev) => (prev + 1) % LATEST_WORK_SLIDES.length);
-  }, []);
-
-  const prevSlide = useCallback(() => {
-    setCurrentSlide(
-      (prev) => (prev - 1 + LATEST_WORK_SLIDES.length) % LATEST_WORK_SLIDES.length
-    );
-  }, []);
-
-  useEffect(() => {
-    if (isPaused) return;
-    const timer = setInterval(nextSlide, 4500);
-    return () => clearInterval(timer);
-  }, [isPaused, nextSlide]);
 
   useEffect(() => {
     if (!isBioOpen) return;
@@ -40,7 +23,7 @@ export function HeroSection() {
   }, [isBioOpen]);
 
   return (
-    <section id="home" className="flex flex-col gap-7 pt-10 sm:pt-14">
+    <section id="home" className="flex flex-col gap-[55px] pt-12 sm:pt-[58px]">
       {/* Top Row: User Info + Availability & Socials */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button
@@ -50,28 +33,44 @@ export function HeroSection() {
           onMouseLeave={() => setIsBioHovered(false)}
           className="group flex items-center gap-3 text-left focus:outline-none"
         >
-          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-card)]">
-            <img
-              src={PROFILE.avatar}
-              alt={PROFILE.name}
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            />
+          <div className="relative h-[45px] w-[45px] shrink-0">
+            <div className="h-full w-full overflow-hidden rounded-full bg-[var(--bg-card)]">
+              <img
+                src={PROFILE.avatar}
+                alt={PROFILE.name}
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute -bottom-[2px] -left-[5px] text-[20px] leading-none transition-all duration-200 ${
+                isBioHovered
+                  ? "scale-100 rotate-0 opacity-100"
+                  : "scale-[0.8] -rotate-[32deg] opacity-0"
+              }`}
+            >
+              ✌️
+            </span>
           </div>
-          <div className="flex flex-col">
-            <span className="text-[15px] font-medium leading-[1.3] text-[var(--text-primary)]">
+          <div className="flex h-[41px] flex-col justify-center">
+            <span className="text-[16px] font-normal leading-[1.2] text-[var(--text-primary)]">
               {PROFILE.name}
             </span>
-            <div className="relative h-[21px] overflow-hidden">
+            <div className="relative h-[21px] min-w-[158px] overflow-hidden">
               <span
-                className={`block text-[12px] font-light leading-[1.8] text-[var(--text-muted)] transition-all duration-200 ${
-                  isBioHovered ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
+                className={`block text-[12px] font-light leading-[1.8] text-[#7d7d7d] transition-all duration-200 ${
+                  isBioHovered
+                    ? "-translate-y-full opacity-0"
+                    : "translate-y-0 opacity-100"
                 }`}
               >
                 {PROFILE.tagline}
               </span>
               <span
-                className={`block text-[12px] font-normal leading-[1.8] text-[var(--text-primary)] transition-all duration-200 ${
-                  isBioHovered ? "-translate-y-full opacity-100" : "translate-y-0 opacity-0"
+                className={`block text-[12px] font-light leading-[1.8] text-[#7d7d7d] transition-all duration-200 ${
+                  isBioHovered
+                    ? "-translate-y-full opacity-100"
+                    : "translate-y-0 opacity-0"
                 }`}
               >
                 {PROFILE.bioPrompt}
@@ -80,41 +79,42 @@ export function HeroSection() {
           </div>
         </button>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1 text-[13px] leading-[1.4] text-[var(--text-body)]">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            <span className="whitespace-nowrap">
-              ✌️ {PROFILE.availability}
-            </span>
+        <div className="flex items-center gap-[10px]">
+          <div className="flex items-center gap-[10px] text-[13px] font-normal leading-[1.8] text-[var(--text-body)]">
+            <span className="inline-flex h-[7px] w-[7px] rounded-full bg-[#09b858]" />
+            <span className="whitespace-nowrap">{PROFILE.availability}</span>
           </div>
+          <span
+            className="h-[20px] w-px bg-[var(--border-subtle)]"
+            aria-hidden="true"
+          />
           <SocialIcons />
         </div>
       </div>
 
       {/* Main Heading & Description */}
-      <div className="flex flex-col gap-4">
-        <h1 className="text-[24px] font-medium leading-[1.3] tracking-[-0.025em] sm:text-[28px]">
-          <span className="block text-[var(--text-primary)]">
-            {PROFILE.headlinePrimary}
-          </span>
-          <span className="block text-[var(--text-secondary)]">
-            {PROFILE.headlineSecondary}
-          </span>
-        </h1>
-        <p className="text-[14px] font-normal leading-[1.8] text-[var(--text-body)]">
-          {PROFILE.description}
-        </p>
+      <div className="flex flex-col gap-[25px]">
+        <div className="flex flex-col gap-[15px]">
+          <h1 className="flex flex-col gap-[2px] text-[20px] font-medium leading-[1.3] tracking-normal sm:text-[28px]">
+            <span className="block text-[var(--text-primary)]">
+              {PROFILE.headlinePrimary}
+            </span>
+            <span className="block text-[var(--text-secondary)] sm:whitespace-nowrap">
+              {PROFILE.headlineSecondary}
+            </span>
+          </h1>
+          <p className="text-[14px] font-normal leading-[1.8] text-[var(--text-body)] sm:text-[15px]">
+            {PROFILE.description}
+          </p>
+        </div>
 
-        {/* Keyboard Shortcut + Get In Touch */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div className="flex items-center gap-1.5 text-[13px] text-[var(--text-subtle)]">
+        {/* Keyboard Shortcut (desktop clean, mobile includes Get In Touch button) */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-[7px] text-[13px] font-normal leading-[1.8] text-[var(--text-body)] sm:text-[14px]">
             <span>Press</span>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="inline-flex h-6 w-6 items-center justify-center rounded-[5px] border border-[var(--border-strong)] bg-[var(--bg-card)] text-[11px] font-semibold text-[var(--text-primary)] shadow-[0_1px_0_var(--border-strong)] transition-transform hover:-translate-y-0.5"
+              className="inline-flex h-[28px] min-w-[28px] items-center justify-center rounded-[6px] border border-[var(--bg-surface-border)] bg-[var(--bg-card-hover)] px-[9px] text-[13px] font-normal leading-none text-[var(--text-body)] transition-transform hover:-translate-y-0.5"
               title="Press S to send email"
             >
               S
@@ -123,7 +123,7 @@ export function HeroSection() {
           </div>
           <a
             href={`mailto:${PROFILE.email}`}
-            className="inline-flex items-center gap-2 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--cta-bg)] px-3.5 py-2 text-[13px] font-medium text-[var(--cta-text)] transition-opacity hover:opacity-85"
+            className="inline-flex items-center gap-2 rounded-[7px] bg-[var(--cta-bg)] px-3.5 py-2 text-[13px] font-medium text-[var(--cta-text)] transition-opacity hover:opacity-85 sm:hidden"
           >
             <Mail className="h-3.5 w-3.5" strokeWidth={2} />
             Get In Touch
@@ -133,67 +133,15 @@ export function HeroSection() {
 
       <Divider />
 
-      {/* Latest Work Slideshow */}
-      <div className="flex flex-col gap-4">
+      {/* Latest Work Heading (inside 600px column) */}
+      <div className="flex flex-col gap-10 pb-5">
         <SectionHeading
-          icon={<Briefcase className="h-3.5 w-3.5" strokeWidth={1.8} />}
+          icon={<Briefcase className="h-[19px] w-[19px]" strokeWidth={1.6} />}
           title="Latest Work"
           description="Some of the recent websites I've worked on."
         />
 
-        <div
-          className="group relative aspect-[16/11] w-full overflow-hidden rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-card)]"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.img
-              key={LATEST_WORK_SLIDES[currentSlide].src}
-              src={LATEST_WORK_SLIDES[currentSlide].src}
-              alt={LATEST_WORK_SLIDES[currentSlide].alt}
-              initial={{ opacity: 0.4, scale: 1.02 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0.4, scale: 0.99 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-              className="h-full w-full object-cover"
-            />
-          </AnimatePresence>
-
-          {/* Navigation Arrows */}
-          <button
-            type="button"
-            onClick={prevSlide}
-            aria-label="Previous work slide"
-            className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-md transition-all hover:bg-black/75 sm:opacity-0 sm:group-hover:opacity-100"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={nextSlide}
-            aria-label="Next work slide"
-            className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-md transition-all hover:bg-black/75 sm:opacity-0 sm:group-hover:opacity-100"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-
-          {/* Pagination Dots */}
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1.5 backdrop-blur-md">
-            {LATEST_WORK_SLIDES.map((slide, idx) => (
-              <button
-                key={slide.src}
-                type="button"
-                aria-label={`Go to slide ${idx + 1}`}
-                onClick={() => setCurrentSlide(idx)}
-                className={`h-1.5 rounded-full transition-all ${
-                  idx === currentSlide
-                    ? "w-4 bg-white"
-                    : "w-1.5 bg-white/45 hover:bg-white/75"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
+        <LatestWorkSlideshow />
       </div>
 
       {/* Bio Modal */}
@@ -227,7 +175,7 @@ export function HeroSection() {
                 <img
                   src={PROFILE.avatar}
                   alt={PROFILE.name}
-                  className="h-12 w-12 rounded-[10px] border border-[var(--border-subtle)] object-cover"
+                  className="h-12 w-12 rounded-full border border-[var(--border-subtle)] object-cover"
                 />
                 <div>
                   <h3 className="text-[16px] font-medium text-[var(--text-primary)]">

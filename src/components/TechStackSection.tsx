@@ -6,12 +6,12 @@ export function TechStackSection() {
   return (
     <section id="stack" className="flex flex-col gap-4">
       <SectionHeading
-        icon={<Cpu className="h-3.5 w-3.5" strokeWidth={1.8} />}
+        icon={<Cpu className="h-[19px] w-[19px]" strokeWidth={1.6} />}
         title="Tech Stack"
         description="Some of the tools I use in my workflow."
       />
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
         {TECH_STACK.map((tool) => (
           <a
             key={tool.id}

@@ -26,6 +26,16 @@ const NAV_ITEMS = [
 export function FloatingNav() {
   const [activeId, setActiveId] = useState("home");
   const [isDark, setIsDark] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsVisible(window.scrollY > 120);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -74,7 +84,11 @@ export function FloatingNav() {
   return (
     <nav
       aria-label="Floating navigation"
-      className="fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass)] px-2 py-1.5 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl"
+      className={`fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-glass)] px-2 py-1.5 shadow-[0_8px_30px_var(--shadow-soft)] backdrop-blur-xl transition-all duration-300 ${
+        isVisible
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none translate-y-4 opacity-0"
+      }`}
     >
       {NAV_ITEMS.map((item) => {
         const Icon = item.icon;

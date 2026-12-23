@@ -14,11 +14,9 @@ export default function Home() {
     <main className="min-h-screen bg-[var(--bg-page)]">
       <KeyboardEmailHandler />
 
-      <div className="mx-auto flex w-full max-w-[600px] flex-col gap-12 px-5 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[600px] flex-col gap-12 px-5 sm:px-0">
         <HeroSection />
-        <Divider />
         <VenturesSection />
-        <Divider />
         <ServicesSection />
         <Divider />
         <ProductsSection />

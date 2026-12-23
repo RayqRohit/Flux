@@ -23,7 +23,7 @@ export function TestimonialsSection() {
   return (
     <section id="testimonials" className="flex flex-col gap-4">
       <SectionHeading
-        icon={<MessageSquareQuote className="h-3.5 w-3.5" strokeWidth={1.8} />}
+        icon={<MessageSquareQuote className="h-[19px] w-[19px]" strokeWidth={1.6} />}
         title="Happy Clients"
         description="Beautiful words from clients I've worked with."
       />

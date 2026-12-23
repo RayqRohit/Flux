@@ -22,7 +22,7 @@ export function ProductsSection() {
     <section id="products" className="flex flex-col gap-4">
       <div className="flex items-end justify-between gap-4">
         <SectionHeading
-          icon={<ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.8} />}
+          icon={<ShoppingBag className="h-[19px] w-[19px]" strokeWidth={1.6} />}
           title="My Popular Products"
           description="Some of my Most Popular Products in the community."
         />

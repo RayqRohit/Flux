@@ -23,7 +23,7 @@ export function ServicesSection() {
   return (
     <section id="services" className="flex flex-col gap-4">
       <SectionHeading
-        icon={<Layers className="h-3.5 w-3.5" strokeWidth={1.8} />}
+        icon={<Layers className="h-[19px] w-[19px]" strokeWidth={1.6} />}
         title="Services I offer"
         description="Let's work together on your next amazing website."
       />
